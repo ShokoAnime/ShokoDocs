@@ -23,8 +23,9 @@ const { site } = useData();
             <code>CTRL+K</code> for Windows or <code>CMD+K</code> for MAC.
           </li>
           <li>
-            Since your time is valuable, hop on Discord blame
-            <strong>Elemental Crisis</strong>.
+            Still can't find it? Ask on our
+            <a href="https://discord.gg/vpeHDsg" target="_blank" rel="noopener">Discord server</a>
+            and tell us which link brought you here.
           </li>
         </ul>
         <a :href="site.base" class="home-link">→ Return to home</a>
@@ -90,6 +91,11 @@ ul {
 ul {
   padding-left: 1.5rem;
   list-style: circle;
+}
+
+li a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
 }
 
 code {
