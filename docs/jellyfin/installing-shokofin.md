@@ -176,6 +176,11 @@ If you want to help test and/or improve the plugin, you can install the **develo
    install.
 3. Start or restart your server to apply the changes.
 
+## Upgrading Jellyfin
+
+Upgrading Jellyfin, for example from `10.11` to `12`, also means upgrading Shokofin, and the order matters. Follow
+[Upgrade Jellyfin](/jellyfin/how-to/upgrade-jellyfin).
+
 ## Next Steps
 
 Congratulations! If everything went well, Shokofin should now be installed. Continue with the
