@@ -231,6 +231,7 @@ export default defineConfig({
             items: [
               { text: 'Docker & Reverse Proxies', link: '/jellyfin/how-to/docker-and-reverse-proxies' },
               { text: 'Re-create a Library Safely', link: '/jellyfin/how-to/re-create-a-library-safely' },
+              { text: 'Upgrade Jellyfin', link: '/jellyfin/how-to/upgrade-jellyfin' },
               { text: 'One Show for a Whole Franchise', link: '/jellyfin/how-to/one-show-for-a-whole-franchise' },
               { text: 'Use TMDB Seasons', link: '/jellyfin/how-to/use-tmdb-seasons' },
               { text: 'Separate Shows and Movies', link: '/jellyfin/how-to/separate-shows-and-movies' },
