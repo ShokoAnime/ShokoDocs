@@ -14,8 +14,10 @@ connected.
 - **Check that Shokofin supports the new version.** The
   [compatibility table](/jellyfin/installing-shokofin#taking-the-first-step) lists which Jellyfin versions each release
   works with.
-- **You don't need to uninstall Shokofin first.** An older build still loads on the new Jellyfin version, but it doesn't
-  work there. For example, Shokofin `6.0.5.11` loads on Jellyfin `12` but does nothing useful until you upgrade it.
+- **You don't need to uninstall Shokofin first.** Jellyfin's release notes may suggest removing third-party plugins
+  before a major upgrade. Shokofin can stay installed: the old build may show as **Malfunctioned** on the new version
+  until you upgrade it. If the catalog won't offer the new build, uninstall Shokofin, restart, and install it fresh.
+  Keep the scan triggers removed until you've reconnected.
 - **Have your Shoko username and password at hand.** You'll sign in again at the end.
 - **No library scans until the last step.** A scan while Shokofin is still the old build or not yet connected can
   remove items from your Shokofin libraries. That includes scans started by a trigger and by the **Scan All Libraries** button.
