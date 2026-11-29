@@ -197,7 +197,7 @@ export default defineConfig({
               { text: 'Controlling Shoko Relay', link: '/plex/controlling-shoko-relay' },
               { text: 'AnimeThemes Integration', link: '/plex/animethemes-integration' },
               { text: 'Additional Information', link: '/plex/additional-information' },
-              { text: 'Controller API', link: '/plex/shoko-relay-api' },
+              { text: 'Shoko Relay API', link: '/plex/shoko-relay-api' },
             ],
           },
           {

@@ -1,13 +1,13 @@
 ---
-title: Shoko Relay Controller API | Plex
+title: Shoko Relay API | Plex
 description: HTTP API reference for the Shoko Relay plugin.
 ---
 
-# Shoko Relay Controller API
+# Shoko Relay API
 
 - All of the endpoints below are available under the plugin base path: `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay`
 - They can be interacted with easily using **/swagger/** at: `http(s)://{ShokoHost}:{ShokoPort}/swagger/index.html?urls.primaryName=Shoko+Relay+V1`
-  - There is a small `Relay API` button in the top right of the dashboard's "Quick Actions" panel that will go straight there
+  - There is a small **Relay API** button in the top right of the dashboard's "Quick Actions" panel that will go straight there
 
 ## Dashboard / Config
 
@@ -67,7 +67,7 @@ GET  /reports/{fileName}                                       -> GetReport
 - `GetReport` serves report files from the plugin's reports cache directory without browser caching.
   - Access is restricted strictly to files ending with `.report` inside the `reports/` cache directory to prevent directory traversal.
 
-**Notes:**
+##### Notes:
 
 - Authentication: When `Advanced.RequireAuth` is enabled, all endpoints under `DashboardController`, `ShokoController`, `PlexController`, and `AnimeThemesController` require Shoko administrator authentication.
   - This can be done using Shoko's standard `apikey` header for Swagger/curl, or the dashboard's `HttpOnly` session cookie via `POST /auth/login`.
@@ -114,8 +114,8 @@ GET  /                                                         -> GetMediaProvid
 GET  /options/{overrides}                                      -> GetMediaProvider           (TV Shows with option overrides)
 GET  /movie                                                    -> GetMediaProvider           (Movies)
 GET  /movie/options/{overrides}                                -> GetMediaProvider           (Movies with option overrides)
-GET  /matches?filename={path}&title={id}&manual=1              -> Match                      (for preview/testing)
-POST /matches?filename={path}&title={id}&manual=1              -> Match
+GET  /matches?filename={path}&title={id}&guid={guid}&manual=1  -> Match                      (for preview/testing)
+POST /matches?filename={path}&title={id}&guid={guid}&manual=1  -> Match
 
 GET  /collections/{groupId}                                    -> GetCollection
 GET  /collections/user/{groupId}                               -> GetCollectionImage         (image)
@@ -129,10 +129,12 @@ GET  /metadata/{ratingKey}/extras                              -> GetMetadataExt
 ```
 
 - `GetMediaProvider` returns the agent descriptor describing supported types for TV Shows (`/` or `/options/{overrides}`) or Movies (`/movie` or `/movie/options/{overrides}`).
-- `Match` looks up a series by filename or title. Priority is given to IDs found in the path.
+- `Match` looks up a series by filename, title, or Shoko Relay GUID. Priority is given to manual IDs when `manual=1`, followed by IDs found in `filename`, then `guid`.
   - `filename`: The file path provided by Plex.
-  - `title`: The Shoko Series ID (used when `manual=1`).
+  - `title`: The Shoko Series ID (used when `manual=1`; also supports `a{AniDBID}` and `m{EpisodeID}` for movies).
+  - `guid`: (largely unused) Optional Shoko Relay GUID fallback (e.g., `tv.plex.agents.custom.shoko://show/123` or `tv.plex.agents.custom.shoko.movie://movie/m890`) when `filename` is omitted.
   - `manual`: (default 0) set to 1 to force identification via the `title` parameter.
+    - Manual title searches are intentionally omitted since files always originate from the VFS and encode expected IDs.
   - Testing the `GET` endpoint would use the following format: `/matches?title={ShokoSeriesID}&manual=1`
 - `GetCollection` retrieves collection metadata for a given group ID.
 - `GetCollectionImage` returns the image from the `!CollectionImages` directory matching the given Shoko group name/ID or a Plex smart collection rating key prefixed with 'sc'.
@@ -146,7 +148,7 @@ GET  /metadata/{ratingKey}/extras                              -> GetMetadataExt
 - `GetMetadataImages` returns a `MediaContainer` with an `Image` array used by Plex when fetching all artwork.
 - `GetMetadataExtras` returns an empty `MediaContainer` to satisfy Plex requirements and prevent 404 errors during metadata refreshes.
 
-**Notes:**
+##### Notes:
 
 - Advanced Provider Overrides: Users can specify provider options directly via the base URL in Plex by appending an `options` segment.
   - Example: `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay/options/SeriesTitleLanguage=EN;TmdbImageLanguage=EN`
@@ -219,7 +221,7 @@ GET  /plex/automation/run?queue={true|false}                   -> RunPlexAutomat
   - The generated episode thumbnails will not be uploaded if `TmdbThumbnails` is enabled or a local thumbnail is present.
 - `RunPlexAutomationNow` triggers collection building, rating application, and image sync (if enabled) back-to-back for all series.
 
-**Notes:**
+##### Notes:
 
 - Each of the above (other than `RunPlexAutomationNow`) accepts an optional comma-separated `filter`.
   - The filter is comprised of Shoko or AniDB (prefixed with an 'a') series IDs.
@@ -236,7 +238,7 @@ POST /plex/webhook                                             -> PluginPlexWebh
 
 - `PluginPlexWebhook` handles Plex `media.scrobble`, `media.rate`, `media.stop`, and `media.pause` events.
 
-**Notes:**
+##### Notes:
 
 - Strict Validation:
   - Validates the `Server.uuid` against known servers to prevent leaks from shared libraries.
@@ -275,7 +277,7 @@ GET  /vfs/tree?refresh={true|false}                            -> GetVfsTree
 - `GetVfsTree` returns a hierarchical representation of the VFS structure by reading `vfs_blueprint.cache` in the plugin's `CachePath`, utilizing in-memory caching keyed to file modification time.
   - `refresh`: (default false) set to true to re-resolve series display titles from current provider settings and update the blueprint cache.
 
-**Notes:**
+##### Notes:
 
 - When `Automation.ScanOnVfsRefresh` is enabled, the controller schedules library scans for affected series automatically.
 - When importing local metadata images, files named `Specials.<ext>` are renamed to `Season-Specials-Poster.<ext>` in the VFS.
@@ -326,7 +328,7 @@ GET  /sync-watched/start                                       -> StartWatchedSy
     - If the library does not use Shoko Relay and it is a Plex to Shoko sync, a fallback mode which matches physical filenames instead of GUIDs will be used.
   - Direction and exclusion settings are read from `AutomationConfig`.
 
-**Notes:**
+##### Notes:
 
 - The response for `PurgeMissingFiles` includes a `Processed` property containing the count of records removed.
 - When syncing `Plex←Shoko` (`import=true`) with `Include Ratings` enabled, the Plex query includes both watched and unwatched items so ratings on already-watched episodes can also be updated.
@@ -343,10 +345,10 @@ GET /reports/tags                                              -> GetTagReport
 GET /reports/credits                                           -> GetCreditReport
 ```
 
-- `GetTagReport` generates an in-memory CSV report of all tags across Shoko series after applying default tag overrides (`default_tag_overrides.csv`).
-- `GetCreditReport` generates an in-memory CSV report of all cast, crew, and studio credits across Shoko series after applying default credit overrides (`default_credit_overrides.csv`).
+- `GetTagReport` generates an in-memory CSV report of all tags across Shoko series after applying the default tag overrides (`default_tag_overrides.csv`).
+- `GetCreditReport` generates an in-memory CSV report of all cast, crew, and studio credits across Shoko series after applying the default credit overrides (`default_credit_overrides.csv`).
 
-**Notes:**
+##### Notes:
 
 - Each report is grouped by normalized key with merged variants appended after `;`.
 
@@ -355,42 +357,36 @@ GET /reports/credits                                           -> GetCreditRepor
 ### Shoko Extras
 
 ```
-POST /map-symlinks                                             -> ProcessSourceLinks
-     [?mapFile={path}&purgeLinks={true|false}&queue={true|false}]
-
 POST /shoko/purge-relay-custom-images                          -> PurgeLocalImages
 POST /shoko/purge-all-custom-images                            -> PurgeAllLocalImages
+```
+
+- `PurgeLocalImages` removes and purges all Shoko Relay uploaded custom user-submitted posters and Plex-generated episode screenshots from Shoko.
+- `PurgeAllLocalImages` removes and purges all custom user-submitted posters and Plex-generated episode screenshots from Shoko.
+
+##### Notes:
+
+- `PurgeAllLocalImages` will be removed once Shoko's v3 API has similar functionality.
+
+---
+
+### Symlink Mapping
+
+```
+POST /map-symlinks                                             -> ProcessSourceLinks
+     [?mapFile={path}&purgeLinks={true|false}&queue={true|false}]
 ```
 
 - `ProcessSourceLinks` manages relative symlinks from protected source folders to the library based on a text-based mapping file, or purges existing links.
   - `mapFile`: (required if not purging) path to the `.txt` file relative to the Import Root (e.g., `!Source/symlinks.txt`).
     - Enforces boundary validation and `.txt` extension checks to prevent directory traversal.
   - `purgeLinks`: (default false) set to true to recursively remove all symlinks and `_attach` folders in the import roots.
-- `PurgeLocalImages` removes and purges all Shoko Relay uploaded custom user-submitted posters and Plex-generated episode screenshots from Shoko.
-- `PurgeAllLocalImages` removes and purges all custom user-submitted posters and Plex-generated episode screenshots from Shoko.
-
-**Notes:**
-
-- If `purgeLinks` is `true`:
-  - It explicitly excludes the configured VFS / AnimeThemes / Posters root folders and never deletes physical media files.
-- If `purgeLinks` is `false` (default):
-  - Source paths are resolved relative to the directory containing the mapping file.
-  - Destination paths are resolved relative to the Import Root and validated against path traversal outside the root.
-  - Sidecar files (any file starting with `{baseName}`) and attachment folders (directories named `{baseName}_attachments`) are automatically identified and renamed to match the destination.
-    - The `_attachments` folders are renamed to `_attach` at the destination to allow the `purgeLinks` operation to delete them without touching the originals.
-- Relative Pathing: Links are created with relative targets. They remain valid as long as the relative depth between the source and destination remains consistent.
-- Bookkeeping: Lines that are successfully processed are automatically prefixed with `#` to prevent redundant processing in future runs.
-- `PurgeAllLocalImages` will be removed once Shoko's v3 API has similar functionality.
-
----
-
-**Mapping File Format:**
 
 The mapping file uses a pipe-delimited (`|`) and semicolon-delimited (`;`) structure. While designed for multiple scripts, this plugin specifically extracts the source path, destination path, and tags.
 
 `"original_path";comment;tag1,tag2|"symlink_path";comment;ext|title|subgroup|"audio_path";comment;lang;name`
 
-**Plugin Logic:**
+##### Plugin Logic:
 
 - Segment 1 (Source):
   - `Path`: Extracted from the first double-quoted string.
@@ -400,17 +396,18 @@ The mapping file uses a pipe-delimited (`|`) and semicolon-delimited (`;`) struc
 - Segments 3+ (Optional):
   - Used by external scripts for title, subgroup, or external audio track info; ignored by this plugin.
 
-**Notes:**
+##### Notes:
 
-- Sidecar Renaming: Sidecars are renamed by replacing the source base name with the tagged destination base name.
-- Attachment Handling:
-  - Source Convention: The original attachment folders must end in `_attachments` (e.g., `Anime_attachments`).
-  - Destination Result: The plugin creates a physical folder at the destination ending in `_attach` (e.g., `Anime_attach`).
-  - Internal contents (fonts) are linked as individual relative file symlinks.
-  - This distinction ensures the `purgeLinks` command can safely remove generated links without touching original source files.
-- Relative Pathing: Links are created with relative targets. They remain valid as long as the relative depth between the source and destination remains consistent.
-- Bookkeeping: Lines that are successfully processed are automatically prefixed with `#` to prevent redundant processing in future runs.
-- `PurgeAllLocalImages` will be removed once Shoko's v3 API has similar functionality.
+- If `purgeLinks` is `true`:
+  - Explicitly excludes the configured VFS / AnimeThemes / Posters root folders and never deletes physical media files.
+- If `purgeLinks` is `false` (default):
+  - Source paths are resolved relative to the directory containing the mapping file.
+  - Destination paths are resolved relative to the Import Root and validated against path traversal outside the root.
+  - Sidecar Renaming: Sidecar files (any file starting with `{baseName}`) are linked and renamed by replacing the source base name with the tagged destination base name.
+  - Attachment Handling: Source folders ending in `_attachments` (e.g., `Anime_attachments`) are created as physical `_attach` folders at the destination (e.g., `Anime_attach`)
+    - Their contents (fonts) will be linked as individual relative file symlinks, allowing `purgeLinks` to remove them without touching the originals
+  - Relative Pathing: Links are created with relative targets and remain valid as long as the relative depth between the source and destination remains consistent.
+  - Bookkeeping: Lines that are successfully processed are automatically prefixed with `#` to prevent redundant processing in future runs.
 
 ---
 
@@ -456,7 +453,8 @@ POST /animethemes/webm/download                                -> DownloadAnimeT
      [?name={string}&year={int}&season={string}&recent={int}&force={true|false}&destination={path}&queue={true|false}]
 ```
 
-- `AnimeThemesWebmTree` returns the hierarchical tree including bitmask flags, `videoId`, `relPath` (source folder path for folder view support), and the configured `playbackMode`.
+- `AnimeThemesWebmTree` returns the pre-sorted, pre-indexed hierarchical tree (`items`), inlined `favourites`, and the configured `playbackMode`.
+  - Each item includes `tags`, `folderSegments`, `folderSortKey`, `searchIndex`, `videoId`, `relPath`, and bitmask boolean flags.
   - Employs single-pass in-memory dictionary caching of physical files to avoid redundant disk I/O on large mapping catalogs.
   - Differentiates deterministically between TV and Movie VFS structures.
   - When `Advanced.RequireAuth` is set to `Allow Player Access`, this unauthenticated response includes full server filesystem paths (`path`) for streaming.
@@ -504,7 +502,7 @@ GET  /animethemes/mp3/random?refresh={true|false}              -> AnimeThemesMp3
 - `AnimeThemesMp3Random` uses a startup cache persisted in `mp3_animethemes.cache` in the plugin's `CachePath`.
   - `refresh`: (default false) set to true to force a re-scan of managed roots for existing themes.
 
-**Notes:**
+##### Notes:
 
 - All paths may be Plex or Shoko relative; the controller translates them via `Advanced.PathMappings`.
 - Mapping de-duplication logic:
