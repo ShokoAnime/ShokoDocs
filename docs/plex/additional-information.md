@@ -92,7 +92,7 @@ Shoko Relay has full support for all of Plex's features which involve local meta
 ## Virtual File System (VFS)
 
 :::important
-The VFS is created inside each of Shoko's managed folders: if they are configured as a "Destination", have no type set, or have not been excluded via `Managed Folder Exclusions`. A subfolder named `!ShokoRelayVFS` (renaming it is possible under `Provider Settings > Advanced > VFS Root Path`) will house it. Do not manage anything inside the VFS folders manually.
+The VFS is created inside each of Shoko's managed folders: if they are configured as a "Destination", have no type set, or have not been excluded via **Managed Folder Exclusions**. A subfolder named `!ShokoRelayVFS` (renaming it is possible under **Provider Settings > Advanced > VFS Root Path**) will house it. Do not manage anything inside the VFS folders manually. By default (**VFS Generation Mode** set to **Automatic**), Shoko Relay creates hard links when Shoko Server runs on Windows and symbolic links on other platforms.
 :::
 
 When building the VFS files are placed into folders which are named according to their Shoko SeriesID. Within those folders they will be split into subfolders depending on the type of episode. For regular episodes or specials this means placement into a `Season #` or `Specials` folder. Files placed into those folders are named with the following pattern: `S##E##(-pt#)(-dup#) [{ShokoFileID}]([{isVariation}]).ext` (the parts in parenthesis are conditional). Files with `-pt#` in their name will also have `[{ShokoFileID}]([{isVariation}])` stripped to fully follow the format described in [Combining Episodes](#combining-episodes). To avoid conflicts any file which is a crossover episode will not trigger local metadata/subtitle linking.\
@@ -126,9 +126,9 @@ The VFS includes built-in audit functionality that scans existing VFS directorie
 
 ### VFS Browser
 
-In order to help visualise the VFS and all of the files it contains there is a "VFS Browser" page included with the plugin. It can be navigated to by clicking the folder icon in the top right of the "Shoko: VFS" section of the dashboard, as an embed in Shoko's WebUI under `Settings > Plugins > Shoko Relay > VFS Browser`, or by a dedicated URL: `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay/browser`. Unlike opening the VFS in a normal file browser, this will list the series title and the AniDB/Shoko IDs which correspond to each folder. Each ID will link directly to its source and there is also an included link to the `/metadata/` endpoint for series and seasons. Changing the series title settings will not automatically update cached titles in the VFS Browser; use the refresh button next to the series count in the header to reload them without rebuilding the VFS. VFS regeneration can be called on any series by clicking the "Refresh VFS Folder" `⟳` icon next to its name in the tree view (this avoids having to look up AniDB/Shoko IDs to use the filter on the dashboard). Similar to the refresh button, there is a "Theme.mp3" `♬` button which tracks if a given VFS entry has a local AnimeThemes `.mp3` attached to it or not. Clicking the button will attempt to generate a theme for any series missing one.
+In order to help visualise the VFS and all of the files it contains there is a "VFS Browser" page included with the plugin. It can be navigated to by clicking the folder icon in the top right of the "Shoko: VFS" section of the dashboard, as an embed in Shoko's WebUI under **Settings > Plugins > Shoko Relay > VFS Browser**, or by a dedicated URL: `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay/browser`. Unlike opening the VFS in a normal file browser, this will list the series title and the AniDB/Shoko IDs which correspond to each folder. Each ID will link directly to its source and there is also an included link to the `/metadata/` endpoint for series and seasons. Changing the series title settings will not automatically update cached titles in the VFS Browser; use the refresh button next to the series count in the header to reload them without rebuilding the VFS. VFS regeneration can be called on any series by clicking the "Refresh VFS Folder" **⟳** icon next to its name in the tree view (this avoids having to look up AniDB/Shoko IDs to use the filter on the dashboard). Similar to the refresh button, there is a "Theme.mp3" **♬** button which tracks if a given VFS entry has a local AnimeThemes `.mp3` attached to it or not. Clicking the button will attempt to generate a theme for any series missing one.
 
-Shoko Relay automatically registers a `VFS Browser` external resource link on every series in Shoko's collection. This links directly to the branch in the tree containing the series in question via `?seriesId={id}`. Global and per-series executable actions (`Build VFS`, `Audit VFS`, `Apply AnimeThemes VFS`, `Sync Watched States`, `Rebuild VFS`, `Refresh Plex Metadata`) are also exposed directly through Shoko's Actions menu and WebUI series pages.
+Shoko Relay automatically registers a **VFS Browser** external resource link on every series in Shoko's collection. This links directly to the branch in the tree containing the series in question via `?seriesId={id}`. Global and per-series executable actions (**Build VFS**, **Audit VFS**, **Apply AnimeThemes VFS**, **Sync Watched States**, **Rebuild VFS**, **Refresh Plex Metadata**) are also exposed directly through Shoko's Actions menu and WebUI series pages.
 
 ### VFS Updates
 
@@ -138,7 +138,7 @@ The VFS will automatically update in the background when Shoko Relay detects any
 - **Video & Episode Flags:** Videos are marked/unmarked as ignored/variation, or episodes are hidden/shown
 - **Series Deletion:** Series are removed from Shoko, pruning their orphaned VFS folders and stale blueprint entries
 - **TMDB Links & Ordering:** TMDB metadata cross-references are added, removed, or changed, or a linked TMDB series' preferred episode ordering changes
-  - This only triggers when `TMDB Episode Numbering` or `Auto Merge TMDB Series` is enabled
+  - This only triggers when **TMDB Episode Numbering** or **Auto Merge TMDB Series** is enabled
 
 Events are batched and debounced automatically, restoring AnimeThemes VFS links and invalidating cached metadata. Plex partial scans (if enabled) and metadata fixups will be triggered immediately unless `Defer VFS Creation` is enabled.
 
@@ -176,15 +176,15 @@ If you prefer separate movie libraries (which is not recommended), Shoko Relay p
 
 :::details Usage
 
-- Navigate to `Settings > Metadata Agents`
-- Click `Add Provider` in the Metadata Providers header and supply the following URL:
+- Navigate to **Settings > Metadata Agents**
+- Click **Add Provider** in the Metadata Providers header and supply the following URL:
   - `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay/movie`
-- Click `Add Agent` in the Metadata Agents header, name it `Shoko Relay Movie` and select it as the primary provider
-- Optional: Under `additional providers` select `Plex NFO Movie` then click the `+`
-- Under `additional providers` select `Plex Local Media` then click the `+`
-- Ensure that the additional provider(s) are above the `Shoko Relay Movie` primary entry and `Save`
-- Create a Plex "Movies" library and point it to a `!ShokoRelayMovieVFS` folder
-- Be sure to set the Scanner to `Plex Movie` and the agent to `Shoko Relay Movie`
+- Click **Add Agent** in the Metadata Agents header, name it `Shoko Relay Movie` and select it as the primary provider
+- Optional: Under **additional providers** select **Plex NFO Movie** then click the **+**
+- Under **additional providers** select **Plex Local Media** then click the **+**
+- Ensure that the additional provider(s) are above the **Shoko Relay Movie** primary entry and **Save**
+- Create a Plex "Movies" library and point it to a **!ShokoRelayMovieVFS** folder
+- Be sure to set the Scanner to **Plex Movie** and the agent to **Shoko Relay Movie**
 
 :::
 
@@ -217,7 +217,7 @@ With `TMDB Episode Numbering` enabled in the Advanced Provider Settings the foll
 
 ### Curated TMDB Mappings
 
-If you don't have any TMDB links in Shoko it is recommended that you start off with a curated list before auto linking. Simply navigate to `Settings > Metadata > Cross-References` in Shoko and import the following file: [**Shoko: AniDB → TMDB Mappings**](https://gist.github.com/natyusha/129848213161c57101c9f39ed3f263ed)
+If you don't have any TMDB links in Shoko it is recommended that you start off with a curated list before auto linking. Simply navigate to **Settings > Metadata > Cross-References** in Shoko and import the following file: [**Shoko: AniDB → TMDB Mappings**](https://gist.github.com/natyusha/129848213161c57101c9f39ed3f263ed)
 
 ### Alternate TMDB Episode Ordering
 
@@ -230,7 +230,7 @@ If you select an alternate order for a series TMDB season posters will no longer
 
 ## Combining Series & Custom Episode Mappings
 
-This allows shows which are separated on AniDB but part of the same TMDB listing to be combined into a single entry in Plex. To achieve this, click the `VFS Overrides Editor` button in the "Shoko: VFS" section of the dashboard. It will open a modal which will create (or edit an existing) `anidb_vfs_overrides.csv` file in the plugin's config directory. Each line should contain a comma separated list of AniDB IDs you wish to merge. For this to work automatically, all of the AniDB IDs on the line must share the exact same TMDB link. The first ID is the _primary series_ and the others will be merged into it (for both VFS builds and metadata lookups).
+This allows shows which are separated on AniDB but part of the same TMDB listing to be combined into a single entry in Plex. To achieve this, click the **VFS Overrides Editor** button in the "Shoko: VFS" section of the dashboard. It will open a modal which will create (or edit an existing) `anidb_vfs_overrides.csv` file in the plugin's config directory. Each line should contain a comma separated list of AniDB IDs you wish to merge. For this to work automatically, all of the AniDB IDs on the line must share the exact same TMDB link. The first ID is the _primary series_ and the others will be merged into it (for both VFS builds and metadata lookups).
 
 If a secondary series does _not_ share a TMDB link (or if you want to manually map episodes of a single series), you can assign specific season and episode coordinates by appending episode information to the ID. The formatting is available in the details block below:
 
@@ -293,7 +293,7 @@ Most manual actions performed via the dashboard (as well as some direct API requ
 ### How Reports Work
 
 - Reports are stored in the `reports/` subfolder within the plugin's cache directory.
-- When a task completes, a toast notification appears on the dashboard with a `[view report]` link.
+- When a task completes, a toast notification appears on the dashboard with a **[view report]** link.
 - These files are overwritten each time the corresponding task is run.
 - To save a specific report, you must download or copy the text before running that task again.
 - Links to the currently generated reports are available at the bottom of the dashboard in the "Task Reports" section
