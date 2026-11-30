@@ -46,6 +46,6 @@ AniDB, Shoko's metadata provider does not have the concept of seasons. Therefore
 
 ## How can I hard/soft link my files instead of moving them?
 
-Neither Shoko nor this plugin has the ability to create file links. I recommend creating any links before the file is processed by Shoko. Usually download clients have the option to run a script on download completion. You can create a script to link files to a Shoko drop source folder. Feel free to contact me if you need help with this.  
+This plugin does not have the ability to create file links. I recommend creating any links before the file is processed by Shoko. Usually download clients have the option to run a script on download completion. You can create a script to link files to a Shoko drop source folder. Feel free to contact me if you need help with this.
 
 Note: If you hard link your files you will need to create an import folder for each file system/volume used. You want to keep the files on the same file system.
