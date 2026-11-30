@@ -12,15 +12,16 @@ Check out [This short guide](https://learnxinyminutes.com/docs/lua/) if you are 
 ## With VS Code (Recommended)
 
 1. VS Code + [the Lua extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) is recommended for script editing.
-    - The script environment provides [LuaCATS annotations](https://luals.github.io/wiki/annotations/) for type linting.
+   - The script environment provides [LuaCATS annotations](https://luals.github.io/wiki/annotations/) for type linting.
 2. Open the plugin's lua subfolder in VS Code via `File -> Open Folder...`
 3. You can create a new .lua file or edit the existing `default.lua`
-    - Editing `default.lua` will not modify existing renamer configs, but will be used as the initial script for new renamer configs
+   - Editing `default.lua` will not modify existing renamer configs, but will be used as the initial script for new renamer configs
 4. When your script is ready to test, copy the script content into the Renamer config in the WebUI. See [Usage](./getting-started#usage)
 
 ## The Environment
 
 The lua environment is sandboxed, removing operations from standard libraries such as `io`, and `os`. See BaseEnv in [LuaContext](https://github.com/Mik1ll/LuaRenamer/blob/master/LuaRenamer/LuaContext.cs).  
+A script that runs for more than 15 seconds is stopped and fails the rename with a timeout error, and catching that error with `pcall` does not let it continue. A single long library call, such as a pathological pattern match, is only stopped once it returns.  
 The script is run in a fresh environment for every file.  
 Only the values of output variables defined in [env.lua](https://github.com/Mik1ll/LuaRenamer/blob/master/LuaRenamer/lua/env.lua) will affect renaming/moving behaviour.
 
@@ -38,6 +39,14 @@ Executed at runtime:
 ## Script Settings
 
 In addition to the `filename`, `destination` and `subfolder` output variables, these variables affect the result of your script.
+
+- `collision_filename` Optional alternative filename, used only when the `filename` target is taken by a different video. It is ignored when the target is the file being renamed or another copy of the same video, which Shoko reports as a duplicate instead. If the alternative is also taken, renaming fails with an error. Targets are checked against the disk when the path is computed, so a preview does not account for other files in the same batch, though a real relocation does since files are moved one at a time.
+
+  Setting it changes how Shoko manages releases, because the file is renamed before Shoko sees a conflict:
+  - Without it, an older version from the same group at the target is deleted and replaced (v2 replaces v1). With it, the new version is kept beside the old one, so superseded files have to be cleaned up separately, e.g. with Shoko's Multiple Files utility. Leave it unset if you rely on automatic version replacement.
+  - Without it, a release from a different group at the target leaves the file where it is. With it, the file is moved in beside the existing release.
+  - Without it, a file Shoko doesn't know about at the target fails the relocation. With it, the file is moved in beside the unknown file.
+  - Another copy of the same video at the target still fails the relocation as a duplicate.
 
 - `use_existing_anime_location` If true, the renamer will attempt to keep files from the same series together, reusing the destination and subfolder of existing files. This takes precedence over the destination and subfolder set in the script. (default: false)
 - `replace_illegal_chars` If true, replaces all illegal path characters in subfolder and file name with alternatives. See [ReplaceMap in Utils.cs for defaults](https://github.com/Mik1ll/LuaRenamer/blob/master/LuaRenamer/Utils.cs). Use `illegal_chars_map` to modify defaults. (default: false)
