@@ -5,8 +5,8 @@ description: Information on how to set up and use Lua Renamer.
 
 # Getting Started
 
-Lua Renamer allows users to rename their collection via an Lua 5.4 interface.  
-This renamer is fitting for users with more advanced collection renaming/organization requirements.
+Lua Renamer allows users to rename their collection via a Lua 5.4 interface.  
+This renamer is intended for users with more advanced collection renaming/organization requirements.
 
 Limitations: The Lua environment is sandboxed such that interaction with the operating system/file system/networking is unavailable.
 
@@ -14,12 +14,22 @@ For support/questions join the [Shoko Discord server](https://discord.gg/shokoan
 
 ## Installation
 
+### Plugin Manager (Recommended)
+
+1. Open the Shoko Web UI and navigate to **Settings → Plugin Management → Repositories**.
+2. Add the manifest URL: `https://raw.githubusercontent.com/Mik1ll/LuaRenamer/manifest/manifest.json`
+3. Go to **Settings → Plugin Management → Browse** and find **LuaRenamer**.
+4. Click **Install** on the desired version.
+5. Restart Shoko Server.
+
+### Manual
+
 1. Download the [the release appropriate for your Shoko Server version](https://github.com/Mik1ll/LuaRenamer/releases).
-    - The [latest release](https://github.com/Mik1ll/LuaRenamer/releases/latest) should be compatible with current Stable.
-    - Pre-releases will be compatible with Shoko Daily depending on the Abstractions Version, check release notes and [Shoko Server tags](https://github.com/ShokoAnime/ShokoServer/tags) for compatibility.
-2. Extract and place the LuaRenamer directory into the Shoko plugins directory:
-    - (Windows) `C:\ProgramData\ShokoServer\plugins`
-    - (Docker) Wherever the container location `/home/shoko/.shoko/Shoko.CLI/plugins` is mounted.
+   - The [latest release](https://github.com/Mik1ll/LuaRenamer/releases/latest) should be compatible with current Stable.
+   - Pre-releases will be compatible with Shoko Daily depending on the Abstractions Version, check release notes and [Shoko Server tags](https://github.com/ShokoAnime/ShokoServer/tags) for compatibility.
+2. Extract the archive into a new `LuaRenamer` directory inside the Shoko plugins directory:
+   - (Windows) `C:\ProgramData\ShokoServer\plugins`
+   - (Docker) Wherever the container location `/home/shoko/.shoko/Shoko.CLI/plugins` is mounted.
 3. Restart Shoko Server.
 4. (Recommended) Install [VS Code](https://code.visualstudio.com/download) and [the Lua extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) to edit your script.
 5. Follow instructions in the next section to add a script.
