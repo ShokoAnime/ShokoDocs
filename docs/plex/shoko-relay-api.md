@@ -50,7 +50,7 @@ GET  /reports/{fileName}                                       -> GetReport
 - `GetPlayerPage` Serves the stand-alone AnimeThemes video player (`player.cshtml`).
 - `GetAssetFile` Serves static assets (JS, CSS, fonts, images) from the `dashboard` folder using MIME type mapping and path traversal boundary checks.
 - `GetConfig` returns the current configuration payload (JSON) used by the dashboard page.
-  - The `ConfigProvider` handles serialization and sanitization. Structure is nested into `Automation`, `Playback`, and `Advanced`.
+  - The `ConfigProvider` handles serialization, sorting (Provider settings first in `RelayConfig.cs` order), and sanitization. Structure is nested into `Automation`, `Playback`, and `Advanced`.
   - This also includes `anidb_vfs_overrides.csv` in the response as a separate entry from the main payload.
 - `SaveConfig` persists automation/provider settings (tokens handled separately).
   - `/config` does not expose the Plex token. Instead the response includes `PlexLibrary.HasToken`.
@@ -152,6 +152,10 @@ GET  /metadata/{ratingKey}/extras                              -> GetMetadataExt
 
 - Advanced Provider Overrides: Users can specify provider options directly via the base URL in Plex by appending an `options` segment.
   - Example: `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay/options/SeriesTitleLanguage=EN;TmdbImageLanguage=EN`
+  - Because Plex requires every added Metadata Provider to have a unique `identifier`, `/options/{overrides}` appends a suffix to the scheme
+    - The format is as follows: `tv.plex.agents.custom.shoko.{customName}` and `tv.plex.agents.custom.shoko.movie.{customName}`, defaulting to `options` (`tv.plex.agents.custom.shoko.options`).
+  - To add multiple `/options/` providers in Plex, set `CustomName=<name>` inside the overrides (e.g. `.../options/CustomName=english;SeriesTitleLanguage=EN;TmdbImageLanguage=EN`).
+    - Non-alphanumeric characters are normalized to `-`.
   - Any setting under `#region Provider Config` in `RelayConfig.cs` can be overridden per-request. Semicolons are used as delimiters.
   - Settings primarily utilized by background automations or Quick Actions (e.g., `CollectionImages`, `CriticRatingMode`) fall outside the scope of Plex's active metadata requests.
   - These settings will fallback to the globally configured dashboard values.
@@ -167,6 +171,7 @@ GET  /metadata/{ratingKey}/extras                              -> GetMetadataExt
   - _AniDB IDs resolve to Shoko IDs and must be known to Shoko_
 - Part suffixes support both physical multi-part files and virtual TMDB episode segments.
 - Crossover episodes (files belonging to multiple series) are skipped for local metadata/subtitle linking to avoid conflicts.
+- External `Guid` arrays include `anidb://{AnidbAnimeID}` for series and `anidb://{AnidbEpisodeID}` for episodes and movies alongside linked `tmdb://`, `tvdb://`, and `imdb://` identifiers.
 
 ---
 
@@ -248,6 +253,7 @@ POST /plex/webhook                                             -> PluginPlexWebh
 - Success logs use the format: `user='Name', series='Title', episode='S01E01'`.
 - Rating events update Shoko episode ratings via `IUserDataService.RateEpisode` (or remove them via `IUserDataService.UnrateEpisode` when cleared) if `Automation.ShokoSyncWatchedIncludeRatings` is enabled.
 - Progress events (`media.stop` / `media.pause`) update the VideoUserData ProgressPosition via `IUserDataService.SaveVideoUserData`.
+- When `Automation.ShokoSyncWatchedIgnoreRewatches` is enabled, `media.scrobble` events for episodes already marked watched in Shoko are ignored preserving original `LastPlayedAt` watch dates.
 
 ---
 
@@ -291,6 +297,13 @@ GET  /vfs/tree?refresh={true|false}                            -> GetVfsTree
 - Executing `BuildVfs` also generates or updates `vfs_blueprint.cache` in the plugin's `CachePath`.
 - If `Advanced.DisableVfsGeneration` is enabled, the endpoints will act as if a dry-run is being performed.
   - This will simulate the build in memory to populate the caches and frontend UI without writing actual symlinks/directories to disk.
+- If `Advanced.HardlinkedVfsPath` is configured `!ShokoRelayVFS` and `!ShokoRelayMovieVFS` are written under the configured path instead of inside the managed folder.
+  - The setting is a dictionary mapping Shoko managed folder names to custom output base paths (seeded with `"ManagedFolderName": ""` in `preferences.json` by default)
+    - _Requires VFS generation to be using `HardLinks`, or `Automatic` on Windows._
+- `Advanced.AnimeThemesRootPath` can be set to an absolute path when VFS generation uses hard links (`HardLinks`, or `Automatic` on Windows); otherwise it acts as a per-root folder name.
+  - When an absolute path is active, all themes are served from that single directory and `Advanced.AnimeThemesCrossRootMode` is bypassed (cross-volume links fall back to symbolic links).
+- `Advanced.CollectionImagesRootPath` can be set to either a per-root folder name or an absolute path in any VFS generation mode.
+- `Advanced.SubtitleLanguageMappings` is seeded with `"OriginalTag": ""` in `preferences.json` by default.
 
 ---
 
@@ -306,8 +319,9 @@ POST /shoko/import                                             -> RunShokoImport
 GET  /shoko/import/start                                       -> StartShokoImportNow
 
 GET  /sync-watched                                             -> SyncPlexWatched            (for preview/testing)
+     [?dryRun={true|false}&sinceHours={int}&ratings={true|false}&progress={true|false}&ignoreRewatches={true|false}&import={true|false}&users={All|Admin|Extra|Advanced|None}&libraryName={name}&queue={true|false}]
 POST /sync-watched                                             -> SyncPlexWatched
-     [?dryRun={true|false}&sinceHours={int}&ratings={true|false}&progress={true|false}&import={true|false}&users={All|Admin|Extra|Advanced|None}&libraryName={name}&queue={true|false}]
+     [?dryRun={true|false}&sinceHours={int}&ratings={true|false}&progress={true|false}&ignoreRewatches={true|false}&import={true|false}&users={All|Admin|Extra|Advanced|None}&libraryName={name}&queue={true|false}]
 
 GET  /sync-watched/start                                       -> StartWatchedSyncNow
 ```
@@ -322,6 +336,9 @@ GET  /sync-watched/start                                       -> StartWatchedSy
   - `sinceHours`: (optional) limit processing to items viewed within this window.
   - `ratings`: (default to configuration) set to true/false to override the `Automation.ShokoSyncWatchedIncludeRatings` setting.
   - `progress`: (default to configuration) set to true/false to override the `Automation.ShokoSyncWatchedIncludeProgress` setting.
+  - `ignoreRewatches`: (default to configuration) set to true/false to override the `Automation.ShokoSyncWatchedIgnoreRewatches` setting.
+    - When enabled during a `Plex→Shoko` sync, unwatched Shoko episodes query Plex's `/status/sessions/history/all` endpoint.
+    - This is done to use the earliest recorded `viewedAt` timestamp for `LastPlayedAt`.
   - `import`: (default false) Direction: true for Plex←Shoko (Import to Plex), false for Plex→Shoko (Sync to Shoko).
   - `users`: (default to configuration) Restrict sync to specific user groups (`0: All`, `1: Admin`, `2: Extra`, `3: Advanced`, `4: None`). Defaults to configuration.
   - `libraryName`: (optional) restrict processing to a specific Plex library name (e.g. `Anime`).
