@@ -21,7 +21,8 @@ After [installing Shoko Relay](/plex/installing-shoko-relay), use the plugin das
 - This can be enabled in the Plex Web/Desktop App under **Settings > Webhooks**
   - Click **Add Webhook** and enter: `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay/plex/webhook`
   - Click **Save Changes** to complete the process
-- The webhook respects the **Include Ratings**, **Include Progress** and **Sync Users** settings in the **Sync Watched States Menu**
+- The webhook respects the **Include Ratings**, **Include Progress**, **Ignore Rewatches**, and **Sync Users** settings in the **Sync Watched States Menu**
+  - When **Ignore Rewatches** is enabled, `media.scrobble` webhooks are skipped for episodes already marked watched in Shoko so original watch dates are not overwritten
   - **Sync Users** defaults to "None" and must be configured before the webhook will function
   - For clarity "All" users means both the admin and the configured extra Plex users
 - Managed and regular Plex users must be added to **Extra Plex Users** or **Advanced User Mappings** if you wish them to be included
@@ -62,7 +63,7 @@ The button in the top right of the Automation Controls panel will run all three 
 - Any collections matching keywords defined under **Provider Settings > Advanced > Collection Exclusions** will be ignored and protected from removal or item unassignment
 - _Requires Plex authentication_
 
-As a bonus this supports using the primary series images as the collection images (if configured under "Provider Settings"). Custom local posters can also be used by placing them in the configured **Collection Images Root Path** (default `!CollectionImages`) folder. These files are simply named after the Shoko group name (or ID) that you wish them to apply to. If the name of a file matches that of a smart collection the images will be applied to it too. Empty collections (excluding smart collections) will also be removed automatically during collection generation.
+As a bonus this supports using the primary series images as the collection images (if configured under "Provider Settings"). Custom local posters can also be used by placing them in the configured **Collection Images Path** (default `!CollectionImages`) which supports a per-root folder name or an absolute path. These files are simply named after the Shoko group name (or ID) that you wish them to apply to. If the name of a file matches that of a smart collection the images will be applied to it too. Empty collections (excluding smart collections) will also be removed automatically during collection generation.
 
 Applying a hyphenated suffix to the image that matches Plex's naming conventions for logos or backdrops will allow them to be set as well. Examples will be provided below for applying various local collection images to a group named "Zanarkand" in Shoko:
 
@@ -82,7 +83,7 @@ Applying a hyphenated suffix to the image that matches Plex's naming conventions
 ### Plex Image Sync
 
 - An optional Plex automation which syncs the following types of local metadata images back to Shoko and marks them as preferred:
-  - Collection Posters in the configured **Collection Images Root Path**
+  - Collection Posters in the configured **Collection Images Path**
   - Local posters from the VFS Root of a series (`poster.ext`, `folder.ext` or `show.ext`)
   - Local backdrops from the VFS Root of a series (`art.ext`, `backdrop.ext`, `background.ext` or `fanart.ext`)
   - Local logos from the VFS Root of a series (`clearlogo.ext` or `logo.ext`)
@@ -96,6 +97,8 @@ Applying a hyphenated suffix to the image that matches Plex's naming conventions
 
 - **Run Import** A button which will make shoko rescan all managed folders for new or unrecognized files
 - **Watch Sync Menu** A button which opens a modal (Sync Watched States Menu) allowing for watched state syncing from Plex to Shoko or Shoko to Plex
+  - When **Ignore Rewatches** is enabled, `Plex → Shoko` syncs resolve the earliest recorded Plex play timestamp from `/status/sessions/history/all`
+    - This applies to unwatched Shoko episodes and also causes `media.scrobble` webhooks to ignore episodes already watched in Shoko
   - This includes any users configured under **Extra Plex Users** in the "Plex Authentication" section unless the **Sync Users** setting excludes them
   - There is also an **Advanced User Mappings** input available in the modal itself which accepts pipe-delimited groups mapping a Shoko username to one or more Plex users
     - The formatting is as follows: `ShokoUser,PlexUser1;PIN,PlexUser2|ShokoUser2,PlexUser3`
