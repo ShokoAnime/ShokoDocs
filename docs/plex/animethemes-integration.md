@@ -9,7 +9,7 @@ Shoko Relay includes full [AnimeThemes](https://animethemes.moe/) integration. T
 
 ## Themes as Video Extras
 
-The plugin will look for '.webm' theme files in a folder called `!AnimeThemes` (or the configured `AnimeThemes Root Path`) which is located in the root of your anime library (this works for any "destination" type folder managed by Shoko). These files must have the same name as they do on the AnimeThemes website and then a mapping must be generated for them, in what is essentially a 3 step process. Simply navigate to the "AnimeThemes: VFS" section of the dashboard page to get started.
+The plugin will look for '.webm' theme files in a folder called `!AnimeThemes` which is located in the root of your anime library (this works for any "destination" type folder managed by Shoko). The base folder name can be configured under **AnimeThemes Path** and if VFS Generation Mode is set to use hard links it can be an absolute path instead. These files must have the same name as they do on the AnimeThemes website and then a mapping must be generated for them, in what is essentially a 3 step process. Simply navigate to the "AnimeThemes: VFS" section of the dashboard page to get started.
 
 1. Download anime theme videos and place them in the `!AnimeThemes` folder
    - There is a torrent available with over 19000+ themes and a button on the dashboard for downloading themes that aren't in said torrent

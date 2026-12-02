@@ -18,7 +18,7 @@ The VFS is created inside each of Shoko's managed folders (that aren't marked ex
 While Shoko Relay includes an internal ignore rule to block scans of VFS folders during manual and scheduled imports, **Shoko's live file watcher ("Watch For New Files") bypasses plugin ignore rules entirely**.
 To stop Shoko Server from scanning the generated links and spawning duplicate file entries, it is highly recommended to add a manual exclusion as a safety net. This covers cases where Shoko Relay isn't loaded or a managed "Destination" folder has "Watch for New Files" enabled.
 
-To achieve this, navigate to Shoko's installation directory and add the following regex entry (or one matching your configured VFS folder name) to `settings-server.json` under `Exclude`:
+To achieve this, navigate to Shoko's installation directory and add the following regex entry to `settings-server.json` under `Exclude`:
 
 ```json
 "Exclude": [
@@ -77,7 +77,6 @@ When using symbolic links (**VFS Generation Mode** set to **Symbolic Links**, or
 Enable the following options in Shoko to ensure that Plex has at least one source of metadata for everything:
 
 - **Settings > AniDB > Download Options**
-  - [x] Character Images
   - [x] Creator Images
 - **Settings > Metadata > TMDB**
   - **Providers**
@@ -120,21 +119,39 @@ Enable the following options in Shoko to ensure that Plex has at least one sourc
 #### Library
 
 :::tip
-If you previously used the legacy `ShokoRelay.bundle` you can simply convert your existing libraries to the new agent. This allows you to maintain watched states and video preview thumbnails. Files that end up with different episode assignments will _not_ migrate correctly and will have to be handled manually (this is guaranteed for "Other" type episodes that were in Season -4).\
- _Running "Refresh All Metadata" for the converted libraries is required after the first scan completes._
+If you previously used the legacy `ShokoRelay.bundle` you can convert your existing libraries to the new agent to maintain watched states, loudness analysis, and video preview thumbnails.
+Files that end up with different episode assignments will _not_ migrate cleanly and must be cleaned up manually (this is guaranteed for "Other" type episodes that were in `Season -4`).\
+_See the **Legacy Library Conversion** section below for step-by-step instructions._
 :::
 
 - The standard Shoko Relay agent setup requires a "TV Shows" type library to be created (or an existing one to be used)
-- Under **Add Folders** be sure to only enter the path to `!ShokoRelayVFS` (or the configured **VFS Root Path**) as the directory
+- Under **Add Folders** be sure to only enter the path to `!ShokoRelayVFS` as the directory
 - Under **Advanced** simply change the Scanner of the library to **Plex TV Series** and the Agent to **Shoko Relay**
   - You can override Provider Settings on a per-library basis by adding an additional Metadata Provider with `/options/` appended
-    - The format is described in [Controller API: Metadata Provider](/plex/shoko-relay-api#metadata-provider)
+    - The format is described in [CONTROLLER.md/Metadata Provider](./Docs/CONTROLLER.md#metadata-provider)
+    - _When adding multiple `/options/` providers in Plex, include `CustomName=<name>` in the options so each provider gets a unique identifier (defaults to `options`)_
     - _Overrides only apply to live metadata requests. Background automations (e.g. Collection Generation or Critic Ratings) will always use the global dashboard configuration_
 - Additionally it is highly recommended to set the following Advanced settings:
   - [x] Use season titles
   - [x] Use local assets
   - Collections: **Hide items which are in collections**
   - Seasons: **Hide for single-season series**
+
+:::details Legacy Library Conversion
+
+Due to the VFS only containing links to your media, any mismatched negative-season entries (such as `Season -4` / `Other` or other non-standard types) can be cleaned up directly in Plex without touching your source files:
+
+1. Complete the library setup steps above using your original `ShokoRelay.bundle` library as the base
+2. Wait for the initial library scan to finish, then run **Refresh All Metadata** on the converted library
+3. Once complete, open the library's **Library** tab in Plex and change the view filter at the top from **TV Shows** to **Seasons**
+4. Change the sort order from **By Show** to **By Season** so all remaining negative seasons (e.g. `Season -4`, `Other`, `Season -1`, etc.) are grouped together
+5. Multi-select the negative seasons using `Shift+Click`, open the `...` menu, and click **Delete**
+   - _This requires **Allow media deletion** to be enabled in Plex under **Settings > Library** and only deletes the VFS links, leaving your physical files untouched_
+6. In Plex under **Settings > Troubleshooting**, run **Clean Bundles** and **Optimize Database**
+7. Return to the Shoko Relay dashboard and click **Shoko: VFS > Generate** to recreate the deleted VFS links
+8. Run **Scan Library Files** for the relevant libraries in Plex to re-import the decoupled entries
+
+:::
 
 :::details Legacy Agent Cleanup
 
