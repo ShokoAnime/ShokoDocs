@@ -59,11 +59,11 @@ The button in the top right of the Automation Controls panel will run all three 
   - This enhanced metadata must be injected manually via Plex's HTTP API instead
 - Click the **Generate Collections** button in the "Quick Actions" section of the dashboard to start this process
 - If **Provider Settings > Advanced > Plex Data Path** is configured this action will also clean up old collection images
-- The primary series description will be used as the collection's summary
+- The Shoko group description (when set and resolved via `SHOKO`) or the primary series description will be used as the collection's summary
 - Any collections matching keywords defined under **Provider Settings > Advanced > Collection Exclusions** will be ignored and protected from removal or item unassignment
 - _Requires Plex authentication_
 
-As a bonus this supports using the primary series images as the collection images (if configured under "Provider Settings"). Custom local posters can also be used by placing them in the configured **Collection Images Path** (default `!CollectionImages`) which supports a per-root folder name or an absolute path. These files are simply named after the Shoko group name (or ID) that you wish them to apply to. If the name of a file matches that of a smart collection the images will be applied to it too. Empty collections (excluding smart collections) will also be removed automatically during collection generation.
+As a bonus this supports using preferred images configured on the Shoko group (or falling back to the primary series images if configured under "Provider Settings") as the collection images. Custom local posters can also be used by placing them in the configured **Collection Images Path** (default `!CollectionImages`) which supports a per-root folder name or an absolute path. These files are simply named after the Shoko group name (or ID) that you wish them to apply to. If the name of a file matches that of a smart collection the images will be applied to it too. Empty collections (excluding smart collections) will also be removed automatically during collection generation.
 
 Applying a hyphenated suffix to the image that matches Plex's naming conventions for logos or backdrops will allow them to be set as well. Examples will be provided below for applying various local collection images to a group named "Zanarkand" in Shoko:
 
