@@ -1,1115 +1,123 @@
 {
-  "githubLink": "https://github.com/natyusha/ShokoRelay.bundle",
+  "githubLink": "https://github.com/natyusha/ShokoRelay",
   "releases": [
     {
-      "version": "1.2.35",
-      "versionURL": "1235",
-      "date": "Feb 13th 2026",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.35",
+      "version": "1.0.3",
+      "versionURL": "103",
+      "date": "December 3rd, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.3",
       "changes": [
         {
           "type": "added",
-          "text": "force-metadata.py: allow adding clear logos via plex api"
+          "text": "Added the CollectionTitleLanguage provider setting to resolve Shoko group titles via the primary series when non-SHOKO languages are configured."
         },
         {
           "type": "changed",
-          "text": "Episode mapping: Normal -> Episode / ThemeSong -> Credits"
-        }
-      ]
-    },
-    {
-      "version": "1.2.34",
-      "versionURL": "1234",
-      "date": "Dec 10th 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.34",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added support for blacklisting AniDB tags in the agent preferences"
+          "text": "Updated DescriptionLanguage to prefer the Shoko group overview for SHOKO while using the primary series for other languages."
         },
         {
           "type": "added",
-          "text": "Added backwards compatibility for \"rescan-recent import\" on older versions of the v3 API"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the agent language preferences to handle extraneous commas"
-        }
-      ]
-    },
-    {
-      "version": "1.2.33",
-      "versionURL": "1233",
-      "date": "Oct 16th 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.33",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Changed rescan-recent.py to use the Plex API instead of inotify to trigger rescans"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the readme by moving some information to Shoko Docs"
-        }
-      ]
-    },
-    {
-      "version": "1.2.32",
-      "versionURL": "1232",
-      "date": "Aug 26th 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.32",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed an issue found by a-bates where titles with the year appended in parenthesis could sort incorrectly outside of collections"
+          "text": "Added the TmdbSeasonTitleLanguage provider setting to customize the TMDB season title language."
         },
         {
           "type": "fixed",
-          "text": "Fixed cases where a title that underwent common prefix modification could repeat itself (pre modification) in the sort title"
-        },
-        {
-          "type": "changed",
-          "text": "Changed sort title formatting to place original titles after an en dash (–) instead of in brackets"
+          "text": "Use preferred Shoko group images before the primary series fallback for collections."
         }
       ]
     },
     {
-      "version": "1.2.31",
-      "versionURL": "1231",
-      "date": "Aug 12th 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.31",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Changed collection-posters.py to allow poster cleaning and application at the same time"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the timeout from 30 to 60 seconds for python Plex API commands"
-        },
-        {
-          "type": "changed",
-          "text": "Changed and unified nested/escaped quote styling across all utility scripts"
-        },
-        {
-          "type": "added",
-          "text": "Added logging for series that timeout when running force-metadata.py"
-        }
-      ]
-    },
-    {
-      "version": "1.2.30",
-      "versionURL": "1230",
-      "date": "Jul 28th 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.30",
+      "version": "1.0.2",
+      "versionURL": "102",
+      "date": "December 2nd, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.2",
       "changes": [
         {
           "type": "added",
-          "text": "Added much faster vote syncing/importing to watched-sync.py with the help of new Shoko APIv3 endpoints"
+          "text": "Added anidb:// external GUIDs to Plex metadata responses for AniDB anime and episode IDs."
         },
         {
           "type": "added",
-          "text": "Added a list of collections with only a single item in them after running force-metadata.py (across the configured Plex libraries)"
+          "text": "Added custom Plex provider identifiers on /options/ routes via CustomName, allowing multiple Shoko Relay providers to coexist."
+        },
+        {
+          "type": "added",
+          "text": "Added an Ignore Rewatches toggle to the Watch Sync Menu to prevent media.scrobble webhooks from overwriting existing Shoko watch dates and resolve the earliest Plex play date during Plex-to-Shoko syncs."
+        },
+        {
+          "type": "added",
+          "text": "Added the hidden Advanced.HardlinkedVfsPath setting to redirect hard-linked VFS folders per Shoko managed folder name."
+        },
+        {
+          "type": "added",
+          "text": "Allowed AnimeThemes Path (when using hard links) and Collection Images Path (in all modes) to use absolute filesystem paths."
+        },
+        {
+          "type": "added",
+          "text": "Added multi-part (-pt#) VFS file pairing for variations, episode relations, and TMDB links, including variation ordering and coordinate-collision preference rules."
+        },
+        {
+          "type": "added",
+          "text": "Automatically sorted preferences.json in RelayConfig order, seeded default template entries for hidden mapping settings, and hid VfsRootPath, MovieVfsRootPath, and SubtitleLanguageMappings from the dashboard."
+        },
+        {
+          "type": "changed",
+          "text": "Improved diagnostics across task reports with skipped source-only or excluded managed folders, per-user summaries and first-play dates, offline folder reporting, and server summaries."
+        },
+        {
+          "type": "changed",
+          "text": "Expanded the README legacy library migration guide and updated documentation and dashboard help text."
         },
         {
           "type": "fixed",
-          "text": "Fixed force-metadata.py displaying the text \"Operation Aborted!\" in a few cases where nothing was actually aborted"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed the animethemes.py script sub processes failing to run on linux/macos"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed the watched-sync.py script failing on linux/macos due to nested single quotes"
-        },
-        {
-          "type": "changed",
-          "text": "Changed collections-posters.py to use the \"-c\" flag instead of the positional argument \"clean\""
-        },
-        {
-          "type": "changed",
-          "text": "Changed watched-sync.py to use filenames instead of series titles to match the series when importing/syncing votes"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the Plex agent to only apply single entry title rules to the first AniDB episode to avoid extremely rare false positives"
-        }
-      ]
-    },
-    {
-      "version": "1.2.29",
-      "versionURL": "1229",
-      "date": "Jun 1st 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.29",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed the watched sync script not working in the default range mode"
-        },
-        {
-          "type": "added",
-          "text": "Added some badges to the readme"
-        }
-      ]
-    },
-    {
-      "version": "1.2.28",
-      "versionURL": "1228",
-      "date": "May 21st 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.28",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Changed the \"full\" argument to \"dance\" in the force metadada script via \"force-metadata.py -d\" to better represent what it does"
-        },
-        {
-          "type": "added",
-          "text": "Added title based filtering for the force metadata script via \"force-metadata.py -t 'TITLE'\" allowing a \"Plex Dance\" on a subset of series"
-        },
-        {
-          "type": "added",
-          "text": "Added y/n confirmation to the \"-d / --dance\" flag in the force metadata script (it can be bypassed via the \"-f / --force\" flag)"
-        },
-        {
-          "type": "added",
-          "text": "Added the ability to sync user ratings (votes) to and from shoko/anidb via \"watched-sync.py -v\" (supports the purge argument)"
-        },
-        {
-          "type": "added",
-          "text": "Added a new agent option to select from AniDB, TMDB or Nothing for series/episode critic ratings"
-        },
-        {
-          "type": "added",
-          "text": "Added common.py to the Scripts folder and consolidated duplicate code to it"
-        }
-      ]
-    },
-    {
-      "version": "1.2.27",
-      "versionURL": "1227",
-      "date": "Apr 6th, 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.27",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added the ability to clear Plex's watched states via \"watched-sync.py purge\""
-        }
-      ]
-    },
-    {
-      "version": "1.2.26",
-      "versionURL": "1226",
-      "date": "Mar 23rd, 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.26",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed common title prefix modifications conflicting with \"force-metadata.py full\""
-        },
-        {
-          "type": "added",
-          "text": "Added an argument to trigger Shoko's \"Remove Missing Files\" action via \"rescan-recent.py remove\""
-        },
-        {
-          "type": "added",
-          "text": "Added some minor readme/Info.plist additions, clarifications and corrections"
-        }
-      ]
-    },
-    {
-      "version": "1.2.25",
-      "versionURL": "1225",
-      "date": "Jan 27th, 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.25",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added several Gekijouban variants to common title prefixes"
-        },
-        {
-          "type": "added",
-          "text": "Added additional slug formats to animethemes.py so users can specify the version of a song"
-        },
-        {
-          "type": "added",
-          "text": "Added playback support for local theme files to animethemes.py"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed a rare case where the ending would be chosen over the opening when no slug was used with animethemes.py"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed the agent preferences referencing the wrong location for the scanner configuration"
-        }
-      ]
-    },
-    {
-      "version": "1.2.24",
-      "versionURL": "1224",
-      "date": "Jan 12th, 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.24",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added an external .cfg file for the scanner preferences"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the temporary .ogg file generated by animethemes.py from \"temp\" to \"Theme.tmp\""
-        }
-      ]
-    },
-    {
-      "version": "1.2.23",
-      "versionURL": "1223",
-      "date": "Jan 11th, 2025",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.23",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Change RoleName filtering from \"Seiyuu\" to \"Actor\" to match the new cast endpoint listings"
-        }
-      ]
-    },
-    {
-      "version": "1.2.22",
-      "versionURL": "1222",
-      "date": "Dec 29th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.22",
-      "changes": [
-        {
-          "type": "removed",
-          "text": "Removed HAMA and Lambda from the agent's contributes_to/accepts_from list as they could cause unforeseen issues under certain configurations (the use-case is also too niche to justify an inclusion by default)"
-        }
-      ]
-    },
-    {
-      "version": "1.2.21",
-      "versionURL": "1221",
-      "date": "Dec 5th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.21",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed custom user tags causing the agent to fail by excluding them from tag operations"
-        },
-        {
-          "type": "changed",
-          "text": "Minor log formatting changes"
-        }
-      ]
-    },
-    {
-      "version": "1.2.20",
-      "versionURL": "1220",
-      "date": "Nov 21st, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.20",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added a check in the scanner for episodes/relations marked as hidden"
-        }
-      ]
-    },
-    {
-      "version": "1.2.19",
-      "versionURL": "1219",
-      "date": "Nov 19th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.19",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added Short/Short Movie/Special/Movie to the list of allowed TMDB episode title overrides"
-        },
-        {
-          "type": "changed",
-          "text": "Allow leading zeroes in the episode numbers for TMDB episode title overrides"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed the \"import\" argument in rescan-recent.py on linux"
-        }
-      ]
-    },
-    {
-      "version": "1.2.18",
-      "versionURL": "1218",
-      "date": "Oct 30th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.18",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Don't exclude multi episode files of differing types when a ThemeSong is involved"
-        },
-        {
-          "type": "added",
-          "text": "Added logging for the state of the SingleSeasonOrdering option in the agent and scanner"
-        },
-        {
-          "type": "added",
-          "text": "Added logging for the episode types or season/episode numbers when the scanner skips an episode mapping"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed missing image_add index in the agent and started it at 1 instead of 0"
-        }
-      ]
-    },
-    {
-      "version": "1.2.17",
-      "versionURL": "1217",
-      "date": "Oct 25th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.17",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added an argument to the watched-sync.py script to allow automation of the import command"
-        }
-      ]
-    },
-    {
-      "version": "1.2.16",
-      "versionURL": "1216",
-      "date": "Oct 23rd, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.16",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Skip multi episode files when mapping to a duplicate TMDB season/episode"
-        },
-        {
-          "type": "added",
-          "text": "Added logging for when an episode mapping is skipped"
-        },
-        {
-          "type": "added",
-          "text": "Minor summary sanitizer tweak"
-        },
-        {
-          "type": "removed",
-          "text": "Removed separators in the scanner logs for grouped episodes"
-        }
-      ]
-    },
-    {
-      "version": "1.2.15",
-      "versionURL": "1215",
-      "date": "Oct 22nd, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.15",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added TMDB episode group support"
-        },
-        {
-          "type": "added",
-          "text": "Added an option to prefer TMDB episode titles and summaries for grouped episodes"
-        },
-        {
-          "type": "added",
-          "text": "Added logging for multi episode files and TMDB episode groups"
-        },
-        {
-          "type": "changed",
-          "text": "Improved scanning speed for large series by omitting repeated API calls"
-        }
-      ]
-    },
-    {
-      "version": "1.2.14",
-      "versionURL": "1214",
-      "date": "Oct 20th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.14",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added attribution images and links to the agent"
-        },
-        {
-          "type": "added",
-          "text": "Added details on alternate episode ordering to the readme"
-        },
-        {
-          "type": "changed",
-          "text": "Minor formatting changes for script output and agent options"
-        }
-      ]
-    },
-    {
-      "version": "1.2.13",
-      "versionURL": "1213",
-      "date": "Sep 30th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.13",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed a preferred episode title override and episode title fallback variable assignment"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the final episode title fallback behaviour to be less redundant and compressed the series_titles dict creation"
-        }
-      ]
-    },
-    {
-      "version": "1.2.12",
-      "versionURL": "1212",
-      "date": "Sep 30th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.12",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Changed \"Add all posters and backdrops\" behaviour to account for another API v3 change"
-        }
-      ]
-    },
-    {
-      "version": "1.2.11",
-      "versionURL": "1211",
-      "date": "Sep 29th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.11",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed the agent's \"Add all posters and backdrops\" option not functioning"
-        }
-      ]
-    },
-    {
-      "version": "1.2.10",
-      "versionURL": "1210",
-      "date": "Sep 26th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.10",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Several minor refactors and readme fixes"
-        },
-        {
-          "type": "added",
-          "text": "Added several summary sanitizer additions"
-        },
-        {
-          "type": "added",
-          "text": "Added an agent setting for TMDB season posters"
-        },
-        {
-          "type": "added",
-          "text": "Added logging for episodes which have TMDB grouping and the type of added images"
-        },
-        {
-          "type": "added",
-          "text": "Added expanded TMDB Match documentation (mainly for alternate episode ordering)"
-        },
-        {
-          "type": "added",
-          "text": "Added a check for redundant movie descriptors during ambiguous episode title replacement"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed some TMDB fallback behaviours being disabled when using SingleSeasonOrdering"
-        }
-      ]
-    },
-    {
-      "version": "1.2.9",
-      "versionURL": "129",
-      "date": "Sep 16th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.9",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Minor refactors and readme fixes"
-        }
-      ]
-    },
-    {
-      "version": "1.2.8",
-      "versionURL": "128",
-      "date": "Sep 7th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.8",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added a fallback name for cases where a seiyuu on AniDB has no character attached to it"
-        },
-        {
-          "type": "added",
-          "text": "Added further refinements to the summary sanitizer"
-        }
-      ]
-    },
-    {
-      "version": "1.2.7",
-      "versionURL": "127",
-      "date": "Sep 5th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.7",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added a fallback to AniDB episode numbering when multiple AniDB episode entries are linked to a single TMDB episode"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed the TMDB title check which wasn't fully implemented after switching from TheTVDB"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed rescan-recent.py not fully functioning after some recent APIv3 changes"
-        },
-        {
-          "type": "added",
-          "text": "Added logging for the TMDB type along with the ID"
-        },
-        {
-          "type": "added",
-          "text": "Added a note on combining episodes to the readme"
-        }
-      ]
-    },
-    {
-      "version": "1.2.6",
-      "versionURL": "126",
-      "date": "Sep 2nd, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.6",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added a fallback to TMDB when the AniDB description is rendered empty by the sanitizer"
-        },
-        {
-          "type": "added",
-          "text": "Added logging if there was a fallback attempt for the description"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the AniDB link detection to catch more URL formats"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the two optional line sanitizers to be more robust"
-        }
-      ]
-    },
-    {
-      "version": "1.2.5",
-      "versionURL": "125",
-      "date": "Aug 30th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.5",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added BBCode [i] tag removal to the summary sanitizer"
-        },
-        {
-          "type": "added",
-          "text": "Added double space removal to the summary sanitizer"
-        },
-        {
-          "type": "removed",
-          "text": "Removed season poster main series fallback due to priority issues"
-        }
-      ]
-    },
-    {
-      "version": "1.2.4",
-      "versionURL": "124",
-      "date": "Aug 30th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.4",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added support for TMDB season posters"
-        },
-        {
-          "type": "added",
-          "text": "Added \"written by\" lines to the summary sanitizer \"Misc. Lines\" option"
-        },
-        {
-          "type": "added",
-          "text": "Added readme additions pertaining to Plex plugin deprecation and Shoko creator images"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed summary sanitizer empty line removal not being the last step"
-        }
-      ]
-    },
-    {
-      "version": "1.2.3",
-      "versionURL": "123",
-      "date": "Aug 28th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.3",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added the agent option to add all posters and backdrops from Shoko instead of just the preferred one"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the agent options formatting for readability as well as modifying some setting names"
-        }
-      ]
-    },
-    {
-      "version": "1.2.2",
-      "versionURL": "122",
-      "date": "Aug 25th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.2",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed an error in the agent when attempting to download theme music without a TMDB match"
-        },
-        {
-          "type": "changed",
-          "text": "Changed the summary options in the agent so that they are all in a single dropdown"
-        }
-      ]
-    },
-    {
-      "version": "1.2.1",
-      "versionURL": "121",
-      "date": "Aug 23rd, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.1",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Account for \"Poster ID\" recently being changed from string to int in APIv3"
-        }
-      ]
-    },
-    {
-      "version": "1.2.0",
-      "versionURL": "120",
-      "date": "Aug 17th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.2.0",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Changed all TvDB references/usage in the bundle to new TMDB alternatives"
-        },
-        {
-          "type": "changed",
-          "text": "Changed episode thumbnail links to use the default selection"
-        },
-        {
-          "type": "added",
-          "text": "Added TMDB descriptions for series and episodes if configured in Shoko"
-        },
-        {
-          "type": "added",
-          "text": "Added several logging improvements (mainly cast & crew image logs)"
-        },
-        {
-          "type": "added",
-          "text": "Added several readme additions including recommended settings for Shoko"
-        },
-        {
-          "type": "fixed",
-          "text": "Account for \"Fanarts\" recently being renamed to \"Backdrops\" in APIv3"
-        },
-        {
-          "type": "removed",
-          "text": "Removed support for banner images as they are unsupported by TMDB and almost completely deprecated in Plex"
-        }
-      ]
-    },
-    {
-      "version": "1.1.18",
-      "versionURL": "1118",
-      "date": "Jul 8th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.18",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed failed_list initialization placement in force-metadata.py (thanks dasco144)"
-        },
-        {
-          "type": "added",
-          "text": "Added the minimum required version of Shoko Server to the readme"
-        }
-      ]
-    },
-    {
-      "version": "1.1.17",
-      "versionURL": "1117",
-      "date": "Jun 6th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.17",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added the \"Suggestive Dialogue\" content descriptor (for \"Assumed Content Ratings\")"
-        },
-        {
-          "type": "added",
-          "text": "Added a TV-14 rating upgrade for anime with a 300 weight of the \"Sex\" tag (for \"Assumed Content Ratings\")"
-        }
-      ]
-    },
-    {
-      "version": "1.1.16",
-      "versionURL": "1116",
-      "date": "May 25th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.16",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added forced scanning of unrecognized files to rescan-recent.py"
-        },
-        {
-          "type": "added",
-          "text": "Added support for collection posters with the following file extensions: bmp / gif / jpe / tif / tiff / webp"
-        }
-      ]
-    },
-    {
-      "version": "1.1.15",
-      "versionURL": "1115",
-      "date": "May 24th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.15",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed \"collection-posters.py clean\" not sorting posters by creation date (missing key) which could potentially delete the wrong posters"
-        },
-        {
-          "type": "changed",
-          "text": "Changed Shoko API Device names to be more consistent"
-        },
-        {
-          "type": "changed",
-          "text": "Changed some log formatting for better readability"
-        }
-      ]
-    },
-    {
-      "version": "1.1.14",
-      "versionURL": "1114",
-      "date": "May 22nd, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.14",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added a check which ensures that a TvDB entry hasn't been deleted and display clear warnings in the logs if it has"
-        },
-        {
-          "type": "added",
-          "text": "Added \"Special\" to Ambiguous Titles (SingleEntryTitles) for replacement"
-        },
-        {
-          "type": "removed",
-          "text": "Removed \"86\" hard-coded search replacement as the bug was fixed in Shoko Server"
-        }
-      ]
-    },
-    {
-      "version": "1.1.13",
-      "versionURL": "1113",
-      "date": "May 18th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.13",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed the genre capitalization rules to capitalize the last word of all genres even if they are an article/conjunction/short preposition"
-        },
-        {
-          "type": "added",
-          "text": "Added an agent option for moving common series title prefixes like \"Gekijouban\", \"Eiga\" etc. to the end of the title"
-        }
-      ]
-    },
-    {
-      "version": "1.1.12",
-      "versionURL": "1112",
-      "date": "May 17th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.12",
-      "changes": [
-        {
-          "type": "changed",
-          "text": "Changed the config.py setting order to match shoko docs"
-        },
-        {
-          "type": "changed",
-          "text": "Reenable TvDB Episode Title + Summary Fallbacks with more robust error checking"
-        },
-        {
-          "type": "added",
-          "text": "Added a new fallback case for specials e.g. \"Episode S1\""
-        },
-        {
-          "type": "added",
-          "text": "Added a version indicator to the scanner logs"
-        },
-        {
-          "type": "added",
-          "text": "Added a note on SingleSeasonOrdering in the Scanner"
-        },
-        {
-          "type": "added",
-          "text": "Added tar.gz release assets for ease of installation on linux"
-        }
-      ]
-    },
-    {
-      "version": "1.1.11",
-      "versionURL": "1111",
-      "date": "May 16th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.11",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added Language codes or \"SHOKO\" to the agent logs after titles"
-        },
-        {
-          "type": "added",
-          "text": "Added Shoko IDs to the scanner Logs after titles"
-        },
-        {
-          "type": "added",
-          "text": "Added TvDB Titles and IDs to the scanner logs if SingleSeasonOrdering is disabled"
-        },
-        {
-          "type": "added",
-          "text": "Added Log Level to the scanner logs for better readability"
-        },
-        {
-          "type": "added",
-          "text": "Added an option to exclude the Plex admin account from watched state syncing in config.py"
-        },
-        {
-          "type": "added",
-          "text": "Specify which script some of the settings apply to in config.py"
-        }
-      ]
-    },
-    {
-      "version": "1.1.10",
-      "versionURL": "1110",
-      "date": "May 14th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.10",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Fixed subdir_dirs variable assignment from v1.1.9 which was incorrect (resulting in improper subfolder grouping removal)"
-        }
-      ]
-    },
-    {
-      "version": "1.1.9",
-      "versionURL": "119",
-      "date": "May 14th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.9",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Don't use preferred titles for Ambiguous Title replacement since they may be a different language"
-        },
-        {
-          "type": "added",
-          "text": "Clarify how the Episode Title agent setting works regarding Ambiguous Titles"
-        },
-        {
-          "type": "added",
-          "text": "Clear several metadata fields when no results are available in Shoko"
-        },
-        {
-          "type": "removed",
-          "text": "Remove Shoko API Keys from Logs"
-        }
-      ]
-    },
-    {
-      "version": "1.1.8",
-      "versionURL": "118",
-      "date": "May 13th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.8",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added a requirements.txt for the scripts"
-        },
-        {
-          "type": "added",
-          "text": "Added an option to ignore air dates for negative seasons to workaround a playback order bug"
-        },
-        {
-          "type": "added",
-          "text": "Added an action for automatically creating a zipped release asset without anything appended to the folder name"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed an issue where episode metadata would not fully parse with SingleSeasonOrdering enabled"
-        },
-        {
-          "type": "removed",
-          "text": "Removed IncludeSpecials and IncludeOther scanner options as they are niche and cause problems with automatic scanning"
-        }
-      ]
-    },
-    {
-      "version": "1.1.7",
-      "versionURL": "117",
-      "date": "May 7th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.7",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added help pages for each of the scripts with -h or --help arguments"
-        },
-        {
-          "type": "added",
-          "text": "Added version information to the agent logs and Info.plist"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed a potential file lock issue with FFplay and animethemes.py"
-        }
-      ]
-    },
-    {
-      "version": "1.1.6",
-      "versionURL": "116",
-      "date": "May 5th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.6",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added error clarification for invalid collection names when running collection-posters.py"
-        },
-        {
-          "type": "fixed",
-          "text": "Fixed the collection-posters.py script not fully functioning on Linux"
-        },
-        {
-          "type": "changed",
-          "text": "Changed all script shebangs from python to python3"
-        },
-        {
-          "type": "added",
-          "text": "Added a \"play\" argument to animethemes.py for playback of anime OP/ED without generating a Theme.mp3"
-        },
-        {
-          "type": "added",
-          "text": "Added updating of the original title field for all series when running forced-metadata.py"
-        }
-      ]
-    },
-    {
-      "version": "1.1.5",
-      "versionURL": "115",
-      "date": "May 1st, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.5",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added a new script: rescan-recent.py"
-        }
-      ]
-    },
-    {
-      "version": "1.1.4",
-      "versionURL": "114",
-      "date": "April 25th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.4",
-      "changes": [
-        {
-          "type": "removed",
-          "text": "Removed forced grouping removal for all files as it stopped the scanner's progress indicator from functioning during a full scan"
-        },
-        {
-          "type": "added",
-          "text": "Added a warning in the readme describing the circumstances in which Plex will group files together"
-        },
-        {
-          "type": "added",
-          "text": "Increased scanner log file size and rotation count"
-        }
-      ]
-    },
-    {
-      "version": "1.1.3",
-      "versionURL": "113",
-      "date": "April 23rd, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.3",
-      "changes": [
-        {
-          "type": "fixed",
-          "text": "Disabled Plex scanner grouping to remove any chance of unwanted folder grouping or file mergers"
-        }
-      ]
-    },
-    {
-      "version": "1.1.2",
-      "versionURL": "112",
-      "date": "April 3rd, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.2",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added Shoko to Plex watched state syncing to watched-sync.py"
-        },
-        {
-          "type": "added",
-          "text": "Added a social media preview and readme header logo"
-        }
-      ]
-    },
-    {
-      "version": "1.1.1",
-      "versionURL": "111",
-      "date": "March 31st, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.1",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added Shoko's preferred title as an option for episode titles and as the initial fallback"
-        },
-        {
-          "type": "added",
-          "text": "Added Volume (number) to the final episode title fallback and excluded Episode/Volume 0"
-        }
-      ]
-    },
-    {
-      "version": "1.1.0",
-      "versionURL": "110",
-      "date": "March 28th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.1.0",
-      "changes": [
-        {
-          "type": "added",
-          "text": "Added an external configuration file for the automation scripts"
-        },
-        {
-          "type": "added",
-          "text": "Added optional X-Plex-Token authentication method for the automation scripts"
-        },
-        {
-          "type": "removed",
-          "text": "Removed the internal configuration options for each automation script"
+          "text": "Fixed adding multiple providers with custom options and fixed POST /options/.../matches ignoring overrides."
         }
       ]
     },
     {
       "version": "1.0.1",
       "versionURL": "101",
-      "date": "March 27th, 2024",
-      "link": "https://github.com/natyusha/ShokoRelay.bundle/releases/tag/v1.0.1",
+      "date": "November 29th, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.1",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Added support for hard linking in the VFS."
+        },
+        {
+          "type": "added",
+          "text": "Added VfsGenerationMode options for Automatic, Symbolic Links, and Hard Links."
+        },
+        {
+          "type": "changed",
+          "text": "Included the resolved VFS Generation Mode in shoko-vfs-build.report."
+        },
+        {
+          "type": "changed",
+          "text": "Updated README.md and dashboard settings help text."
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "versionURL": "100",
+      "date": "November 28th, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.0",
       "changes": [
         {
           "type": "fixed",
-          "text": "Fixes an issue where Linux based Plex setups could potentially see extraneous errors spammed in the log file"
+          "text": "Required LastPlayedAt to be non-null when checking Shoko watched states."
         },
         {
-          "type": "added",
-          "text": "Adds better compatibility to the four automation scripts when running them on a Linux based system"
+          "type": "fixed",
+          "text": "Handled Plex network issues gracefully."
         },
         {
-          "type": "added",
-          "text": "Adds some additional error handling to animethemes.py"
+          "type": "changed",
+          "text": "Truncated long Plex web link tooltips."
+        },
+        {
+          "type": "fixed",
+          "text": "Deduplicated task toasts by task key."
         }
       ]
     }
