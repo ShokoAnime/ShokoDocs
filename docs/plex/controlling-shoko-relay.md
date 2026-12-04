@@ -53,6 +53,12 @@ The button in the top right of the Automation Controls panel will run all three 
 
 ## Quick Actions
 
+:::tip
+Clicking the magic wand icon next to **Quick Actions** toggles Dry Run mode (fading out when active) for **Generate Collections**, **Apply Critic Ratings**, and **Purge Missing**.
+:::
+
+### Collection Generation
+
 ### Collection Generation
 
 - While Plex's Provider Framework assigns items to collections, it does not set their summaries or apply custom sort titles/artwork
@@ -77,7 +83,7 @@ Applying a hyphenated suffix to the image that matches Plex's naming conventions
 - The Provider Framework fully supports TMDB ratings but there is no support for custom rating sources like AniDB
 - To mitigate this the **Apply Critic Ratings** button in the "Quick Actions" section of the dashboard is available
   - This will add generic ratings to every series/episode (when available) in Plex which are what is used when sorting by "Critic Rating" in the UI
-- The rating source for this can be configured (or disabled) under **Critic Rating Mode** in the Provider Settings
+- The rating source for this can be configured (or disabled) under **Critic Rating Mode** in the Provider Settings (AniDB, TMDB, or AniList)
 - _Requires Plex authentication_
 
 ### Plex Image Sync
