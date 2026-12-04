@@ -220,9 +220,9 @@ With `TMDB Episode Numbering` enabled in the Advanced Provider Settings the foll
 
 If you don't have any TMDB links in Shoko it is recommended that you start off with a curated list before auto linking. Simply navigate to `Settings > Metadata > Cross-References` in Shoko and import the following file: [**Shoko: AniDB → TMDB Mappings**](https://gist.github.com/natyusha/129848213161c57101c9f39ed3f263ed)
 
-### Alternate TMDB Episode Ordering
+## Alternate Episode Ordering
 
-If you aren't happy with TMDB's default episode/season structure for a series, you can change it to an alternate.\
+If you aren't happy with the default episode/season structure for a series, you can choose an alternate TMDB ordering or create a custom User ordering in Shoko.\
 [**Additional Info Here**](https://docs.shokoanime.com/shoko-server/tmdb-features#alternate-episode-ordering)
 
 :::info
