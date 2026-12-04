@@ -2,6 +2,54 @@
   "githubLink": "https://github.com/natyusha/ShokoRelay",
   "releases": [
     {
+      "version": "1.0.4",
+      "versionURL": "104",
+      "date": "December 4th, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.4",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Added AniList metadata support across TagSources, CriticRatingMode, content rating fallbacks, and series ratings."
+        },
+        {
+          "type": "added",
+          "text": "Added an option to display AniList ratings using the Rotten Tomatoes critic rating icon."
+        },
+        {
+          "type": "fixed",
+          "text": "Automatically filtered out non-original-language dub voice actors when AniList cast is enabled."
+        },
+        {
+          "type": "changed",
+          "text": "Emitted all Shoko-linked external identifiers, including tmdb://, imdb://, tvdb://, anidb://, anilist://, and mal://, in metadata responses."
+        },
+        {
+          "type": "added",
+          "text": "Populated Similar metadata arrays using Shoko cross-source series suggestions restricted to locally collected anime."
+        },
+        {
+          "type": "added",
+          "text": "Added support for non-default Shoko episode orderings, including user-defined orderings, across VFS generation, metadata mapping, and file watching."
+        },
+        {
+          "type": "changed",
+          "text": "Automatically applied /options/ overrides to background Collection Generation and Critic Rating tasks for each library."
+        },
+        {
+          "type": "added",
+          "text": "Added dry-run support to Collection Generation and Critic Rating tasks, along with a magic-wand Quick Actions toggle in the dashboard."
+        },
+        {
+          "type": "fixed",
+          "text": "Protected user-picked episode titles from generic regex replacements, ensured collection summaries respect DescriptionLanguage, and corrected movie library GUID formatting in Similar arrays."
+        },
+        {
+          "type": "fixed",
+          "text": "Fixed truncated folder and group tooltips in the AnimeThemes video player, streamlined dashboard CSS transitions, and standardized enum option ordering."
+        }
+      ]
+    },
+    {
       "version": "1.0.3",
       "versionURL": "103",
       "date": "December 3rd, 2026",
