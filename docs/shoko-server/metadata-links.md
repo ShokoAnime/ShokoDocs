@@ -70,6 +70,8 @@ which source's links they act on. Links are exported and imported for one source
 
 ### Exporting
 
+![Shoko Server - Metadata Links - Export](/images/shoko-server/shoko-server-metadata-links-export.jpg)
+
 Click **Export**, choose what to include, and click **Export** in the dialog. The links are downloaded as a CSV file.
 
 | Option | What it does |
@@ -83,6 +85,8 @@ Click **Export**, choose what to include, and click **Export** in the dialog. Th
 If nothing matches the options you chose, you'll see **Nothing to export** instead of a download.
 
 ### Importing
+
+![Shoko Server - Metadata Links - Import](/images/shoko-server/shoko-server-metadata-links-import.jpg)
 
 Click **Import**, then drag a CSV file into the dialog or click **Browse** to pick one. The file must use the same
 format that exporting produces, and be for the source you picked.
