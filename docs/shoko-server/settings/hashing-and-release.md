@@ -5,6 +5,8 @@ description: "Hashing & Release settings in the Shoko Web UI: hashing providers,
 
 # Hashing & Release
 
+![Shoko Server - Settings - Hashing & Release](/images/shoko-server/shoko-server-settings-hashing-and-release.jpg)
+
 The **Hashing & Release** tab configures how Shoko hashes files, which providers it asks to identify releases, and how
 it compares and cleans up multiple releases of the same episodes. This tab has its own **Cancel** and **Save** buttons.
 

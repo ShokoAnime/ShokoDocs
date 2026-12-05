@@ -5,6 +5,8 @@ description: "Work Shoko runs on its own: what the Scheduled Actions tab shows, 
 
 # Scheduled Actions
 
+![Shoko Server - Settings - Scheduled Actions](/images/shoko-server/shoko-server-settings-scheduled-actions.jpg)
+
 A scheduled action is work Shoko runs on its own, on the triggers you set. The tab lists every action the server and
 its plugins register, grouped by category, with what each one is doing right now and when it runs next.
 

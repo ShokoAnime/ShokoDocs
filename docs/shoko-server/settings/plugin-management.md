@@ -5,6 +5,8 @@ description: "Plugin Management in the Shoko Web UI: installing, updating and co
 
 # Plugin Management
 
+![Shoko Server - Settings - Plugin Management](/images/shoko-server/shoko-server-settings-plugin-management.jpg)
+
 The **Plugin Management** tab installs, updates and removes Shoko Server plugins. Plugins add features to Shoko Server
 itself, such as release providers or relocation providers. They're not the same as [media server/player plugins](/getting-started/available-programs-plugins#media-server-player-plugins), which are
 installed in the media server or player you watch with.
