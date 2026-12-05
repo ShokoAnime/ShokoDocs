@@ -59,8 +59,6 @@ Clicking the magic wand icon next to **Quick Actions** toggles Dry Run mode (fad
 
 ### Collection Generation
 
-### Collection Generation
-
 - While Plex's Provider Framework assigns items to collections, it does not set their summaries or apply custom sort titles/artwork
   - This enhanced metadata must be injected manually via Plex's HTTP API instead
 - Click the **Generate Collections** button in the "Quick Actions" section of the dashboard to start this process
