@@ -18,6 +18,7 @@ Settings are split into tabs, each documented on its own page:
 | [Hashing & Release](/shoko-server/settings/hashing-and-release) | Hashing, release providers and release management. |
 | [AniDB](/shoko-server/settings/anidb) | AniDB login, downloads, MyList and update frequencies. |
 | [Metadata](/shoko-server/settings/metadata) | Metadata sources and their providers, auto-linking, images, purging and cross-references. |
+| [Airing Schedule](/shoko-server/settings/airing-schedule) | The providers broadcast and streaming times come from, for the [Airing Schedule](/shoko-server/airing-schedule). |
 | [Collection](/shoko-server/settings/collection) | How series are grouped and which title languages are used. |
 | [Integrations](/shoko-server/settings/integrations) | Connections to other services, such as Plex. |
 | [Plugin Management](/shoko-server/settings/plugin-management) | Installing, updating and configuring Shoko Server plugins. |

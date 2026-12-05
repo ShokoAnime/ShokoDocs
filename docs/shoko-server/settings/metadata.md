@@ -5,6 +5,8 @@ description: "Metadata settings in the Shoko Web UI: sources and their providers
 
 # Metadata
 
+![Shoko Server - Settings - Metadata](/images/shoko-server/shoko-server-settings-metadata.jpg)
+
 Metadata settings choose the sources and providers Shoko gets information and images from for the series in your
 collection. Everything on this page, the providers and auto-linking included, waits for **Save** at the bottom. The
 exception is a provider's own settings, which have a save button of their own.
@@ -100,6 +102,8 @@ to Shoko, so they're saved with their own button and not by the page's **Save**.
 one, lives here.
 
 ## Cross-References
+
+![Shoko Server - Settings - Metadata - Cross-References](/images/shoko-server/shoko-server-settings-metadata-cross-references.jpg)
 
 Back up or restore the links between your AniDB anime and the series, movies and episodes of a source, or share them
 with another Shoko Server. Pick the source, then use **Export** or **Import**. See

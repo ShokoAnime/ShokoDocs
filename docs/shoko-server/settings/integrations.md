@@ -5,6 +5,8 @@ description: "Integrations settings in the Shoko Web UI: linking Shoko Server to
 
 # Integrations
 
+![Shoko Server - Settings - Integrations](/images/shoko-server/shoko-server-settings-integrations.jpg)
+
 The **Integrations** tab connects Shoko to other services that scrobble your media.
 
 ## Plex Options (Legacy)

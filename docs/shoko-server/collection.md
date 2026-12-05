@@ -75,6 +75,15 @@ the aforementioned button will open a modal allowing the user to select from a n
 criteria it will either be added directly to the filter sidebar or will display further options first. Filters that are
 in the sidebar can be removed with the **Remove Criteria** button or modified with the **Edit Criteria** button.
 
+A condition that takes a value asks for it when you add it. When Shoko knows the possible values, you pick from a list;
+otherwise you type the value, such as an AniDB character or creator ID, a name, or a tag ID. A condition with two
+values, such as **Has Character With Appearance**, has an input for each, side by side, and **Add** puts the pair in
+the list. With a Web UI older than 2.6.1, conditions without a list of values, such as **Has Character**,
+**Has Creator** and **Has Name**, were only true or false, and saving a filter dropped their value.
+
+Before Web UI 2.6.1, editing a saved filter could also turn conditions joined by OR (**Match Any**) into conditions
+joined by AND, and saving it kept that change. Check a filter you saved that way, and correct it if it's wrong.
+
 #### Suggestions
 
 Among the filter criteria are a few about **suggestions**. A suggestion is metadata on an entry: another title that one

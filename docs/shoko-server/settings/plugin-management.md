@@ -5,16 +5,25 @@ description: "Plugin Management in the Shoko Web UI: installing, updating and co
 
 # Plugin Management
 
+![Shoko Server - Settings - Plugin Management](/images/shoko-server/shoko-server-settings-plugin-management.jpg)
+
 The **Plugin Management** tab installs, updates and removes Shoko Server plugins. Plugins add features to Shoko Server
 itself, such as release providers or relocation providers. They're not the same as [media server/player plugins](/getting-started/available-programs-plugins#media-server-player-plugins), which are
 installed in the media server or player you watch with.
 
 The search box filters every section, and the gear icon opens the [update settings](#update-settings).
 
+The same sections are also on the **Plugins** step of the
+[first-run setup](/getting-started/running-shoko-server#plugins), and on the page the status page's **Manage Plugins**
+opens after a [failed start](/shoko-server/how-to/recover-from-a-failed-start#fix-a-failed-plugin), where no sign-in
+is needed (both require Web UI 2.6.1 or later).
+
 ## Installed
 
 Lists your installed plugins with their version. For each plugin you can:
 
+- **Open its settings** with the cog icon, for a plugin that has a main configuration. The cog is greyed out while
+  the plugin isn't active, and it's only there once the server has started (requires Web UI 2.6.1 or later).
 - **Enable or disable** it with the power icon.
 - **Uninstall** it with the trash icon. Tick **Remove plugin configuration** to also remove its settings; leave it
   unticked to keep them in case you reinstall the plugin later.
@@ -22,6 +31,15 @@ Lists your installed plugins with their version. For each plugin you can:
 A **Restart required** badge means the change takes effect after restarting Shoko Server, which you can do from the
 [General](/shoko-server/settings/general) tab. **Incompatible** means the plugin can't be loaded by your version of
 Shoko Server.
+
+With Web UI 2.6.1 or later, a few more badges show:
+
+- **Failed:** the plugin failed to load or start, and the reason follows **Failed to start:**. Failed plugins are
+  listed first, since they stop the server from starting; see
+  [Recover from a Failed Start](/shoko-server/how-to/recover-from-a-failed-start).
+- **Disabled** or **Uninstalled:** the plugin is switched off, or was uninstalled but is still loaded until the next
+  restart.
+- **Restart required to load** and a version: an update is installed and takes over on the next restart.
 
 Some built-in plugins can't be disabled or uninstalled. Disabling or uninstalling a plugin that others depend on
 takes them into account; see [Plugins That Need Other Plugins](#plugins-that-need-other-plugins).
@@ -34,8 +52,9 @@ release notes before you confirm.
 
 ## Updates
 
-**Check For Updates** looks for newer versions of your installed plugins. Click **Upgrade** next to a plugin to review
-its release notes and install the update. Updates also need a restart to take effect.
+**Check For Updates** looks for newer versions of your installed plugins, disabled and failed ones included. Click
+**Upgrade** next to a plugin to review its release notes and install the update. Updates also need a restart to take
+effect.
 
 ## Plugins That Need Other Plugins
 
@@ -61,21 +80,36 @@ Dependencies also decide what you can switch off:
 
 ## Repositories
 
+![Shoko Server - Settings - Plugin Management - Repositories](/images/shoko-server/shoko-server-settings-plugin-repositories.jpg)
+
 Repositories are where plugins come from. Shoko ships with two of them:
 
-| Repository | What it holds | |
-| --- | --- | --- |
-| **Shoko Core Repository** | Plugins that are part of the official Shoko organization. | Enabled |
-| **Shoko Community Repository** | Plugins owned by their own authors, curated by the Shoko team. | Disabled |
+| Repository | Manifest URL | What it holds | |
+| --- | --- | --- | --- |
+| **Shoko Core Repository** | `https://shokoanime.com/core-plugin-manifest.json` | Plugins that are part of the official Shoko organization. | Enabled |
+| **Shoko Community Repository** | `https://shokoanime.com/community-plugin-manifest.json` | Plugins owned by their own authors, curated by the Shoko team. | Disabled |
 
-Both are added the first time your server starts with them, and only that once: if you remove one, it stays removed.
-The community repository is added disabled, which means it's never synced and its plugins aren't offered, so **Browse**
-shows the core repository's plugins until an admin enables it.
+Both are added the first time your server starts with them, and only that once: if you remove one, it stays removed
+until you click **Restore Defaults**, which adds back the repositories shipped with the server that are missing, in the
+state they shipped in. The community repository is added disabled, which means it's never synced and its plugins
+aren't offered, so **Browse** shows the core repository's plugins until an admin enables it.
+
+Each repository shows its description, its manifest URL and the time of its last sync, with these buttons:
+
+- **Enable or disable** it with the power icon. A disabled repository has a **Disabled** badge: it's kept, but never
+  synced, and its plugins aren't offered.
+- **Sync** it with the refresh icon, greyed out while it's disabled.
+- **Delete** it with the trash icon.
 
 To add your own, **Add Repository** asks for a **Name** and a **Manifest URL**. **Sync All** refreshes every
-repository, and each repository has its own sync and delete buttons along with the time of its last sync. What a
-repository holds is up to whoever maintains it, so the plugin list you see in **Browse** comes from the repositories
-themselves rather than from this page.
+repository. What a repository holds is up to whoever maintains it, so the plugin list you see in **Browse** comes from
+the repositories themselves rather than from this page.
+
+:::info Web UI 2.6.1
+Enabling and disabling repositories, the **Disabled** badge, the descriptions and **Restore Defaults** require Web UI
+2.6.1 or later. An older Web UI shows a disabled repository like any other, and the community repository just never
+offers anything there.
+:::
 
 ## Update Settings
 

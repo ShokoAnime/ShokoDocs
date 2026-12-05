@@ -51,7 +51,8 @@ sign-in form. **Continue** opens the first-run wizard.
 
 While the server is in setup mode:
 
-- **Works:** the first-run wizard, saving the settings it asks for, and the AniDB login test.
+- **Works:** the first-run wizard, saving the settings it asks for, the AniDB login test, and installing, updating,
+  enabling and disabling plugins.
 - **Doesn't work yet:** your collection, the dashboard, settings outside the wizard, signing in, and every client.
   The database hasn't been opened, so there's nothing to show. The queue is running, but tasks that need the database
   wait.
@@ -60,9 +61,9 @@ While the server is in setup mode:
 
 ### Finishing Setup
 
-The wizard walks you through **Acknowledgement**, **Local Account**, **AniDB Account**, **Metadata Sources**, **Start
-Server**, **Managed Folders** and **Data Collection**. Each step is described in
-[Running Shoko Server](/getting-started/running-shoko-server).
+The wizard walks you through **Acknowledgement**, **Local Account**, **AniDB Account**, **Metadata Sources**,
+**Plugins**, **Start Server**, **Managed Folders** and **Data Collection**. Each step is described in
+[Running Shoko Server](/getting-started/running-shoko-server). The **Plugins** step requires Web UI 2.6.1 or later.
 
 The step that ends setup mode is **Start Server**. Clicking its **Start Server** button runs the second half of the
 start: the database is created (or upgraded), your local account is made, the plugins' own databases are brought up
@@ -75,7 +76,9 @@ starts fully on every start. **Finish** on the last step queues **Run Import** a
 ### When Start Server Fails
 
 If something goes wrong after you click **Start Server**, the **Status** line shows the error instead of **Started!**,
-and both **Back** and **Next** stay greyed out. The server is now in failure mode.
+and both **Back** and **Next** stay greyed out. The server is now in failure mode. Below it, **Server Status** opens the
+[status page](#what-you-see) and **Manage Plugins** opens plugin management, to deal with a plugin that failed (both
+require Web UI 2.6.1 or later).
 
 Setup only counts as finished once the start has succeeded, so after you've fixed the cause (see
 [What Can Cause It](#what-can-cause-it)) and restarted the server, it comes back in setup mode and you go through the
@@ -93,16 +96,25 @@ happen.
 Every page of the Web UI shows a status page instead, with, from top to bottom:
 
 - The headline **Shoko failed to start**.
-- *"The server process is still running, so you can restart it from here."*, only when your install lets the server
-  restart itself, which the Docker image does by default.
+- *"The server process is still running, so you can restart it from here."*, when your install lets the server
+  restart itself, which the Docker image does by default. Otherwise *"This server cannot restart itself. Restart Shoko
+  Server by hand once the problem is fixed."*
+- *"If a plugin is the cause, you can disable, update or uninstall it under Manage Plugins."*
 - *"Still stuck? Hop on our Discord and share the message above."*
 - The message the server gave for the failure, in a box. This is the most useful thing on the page. If the database
   is also blocked, the box starts with *"Database blocked:"* and the reason.
-- A **Restart Server** button, again only when the server can restart itself.
+- A **Manage Plugins** button, and a **Restart Server** button, the latter only when the server can restart itself.
 
-For a failed plugin, the box only names the plugin and says *"See the plugin for the reason."* The reason itself is
-kept with the plugin: see [Fix a Failed Plugin](/shoko-server/how-to/recover-from-a-failed-start#fix-a-failed-plugin)
-for how to read it.
+For a failed plugin, the box only names the plugin and says *"See the plugin for the reason."* **Manage Plugins** opens
+**Plugin Management**, without signing in, with the failed plugins first and their reasons, so you can disable, update
+or uninstall them and restart from there. See
+[Fix a Failed Plugin](/shoko-server/how-to/recover-from-a-failed-start#fix-a-failed-plugin).
+
+:::info Older Web UIs
+**Manage Plugins** requires Web UI 2.6.1 or later. Before that, the status page was all the Web UI showed in failure
+mode, and a failed plugin had to be dealt with through the API, as
+[Fix a Failed Plugin](/shoko-server/how-to/recover-from-a-failed-start#through-the-api) describes.
+:::
 
 While the server is still starting normally, the status page reads **Shoko is starting up…** with the current step
 underneath instead. That isn't failure mode: a large database upgrade can take a long time, so leave it alone until it
@@ -129,7 +141,7 @@ are in [Recover from a Failed Start](/shoko-server/how-to/recover-from-a-failed-
 - **Finish the first-run setup in one sitting.** Until you do, anyone who can reach the server can use the setup,
   unless you've set a [setup token](#protect-them-with-a-setup-token).
 - **Failure mode is there to help you.** The server stays up so you can see what went wrong and fix it without
-  digging through files first.
+  digging through files first. A failed plugin can be dealt with in the Web UI's **Manage Plugins**.
 - **A failed plugin is the most common cause, and the easiest to fix.** Disable or uninstall it, restart, and deal
   with the plugin once the server is running again. See
   [Recover from a Failed Start](/shoko-server/how-to/recover-from-a-failed-start).

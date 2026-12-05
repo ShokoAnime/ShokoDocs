@@ -2,6 +2,46 @@
   "githubLink": "https://github.com/ShokoAnime/ShokoServer-WebUI/",
   "releases": [
     {
+      "version": "2.6.1",
+      "versionURL": "261",
+      "date": "December 5th, 2026",
+      "link": "https://github.com/ShokoAnime/Shoko-WebUI/releases/tag/v2.6.1",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Airing Schedule: a Schedule section next to the collection, with season, month, week and agenda views, and its own settings."
+        },
+        {
+          "type": "added",
+          "text": "Manage plugins after a failed start: disable, update or uninstall the plugin that stopped the server from the status page."
+        },
+        {
+          "type": "added",
+          "text": "A plugins step in the first-run setup."
+        },
+        {
+          "type": "added",
+          "text": "Enable, disable and restore plugin repositories."
+        },
+        {
+          "type": "added",
+          "text": "Open a plugin's settings from its cog in Plugin Management."
+        },
+        {
+          "type": "added",
+          "text": "Filter conditions on characters, creators, names and IDs take a value."
+        },
+        {
+          "type": "fixed",
+          "text": "Editing a saved filter turned OR between conditions into AND."
+        },
+        {
+          "type": "fixed",
+          "text": "The status page kept waiting on a shutdown after the server was started again."
+        }
+      ]
+    },
+    {
       "version": "2.2.0",
       "versionURL": "220",
       "date": "January 19th, 2025",

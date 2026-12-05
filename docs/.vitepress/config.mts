@@ -147,6 +147,7 @@ export default defineConfig({
             items: [
               { text: 'Dashboard', link: '/shoko-server/dashboard' },
               { text: 'Collection', link: '/shoko-server/collection' },
+              { text: 'Airing Schedule', link: '/shoko-server/airing-schedule' },
               {
                 text: 'Utilities',
                 collapsed: true,
@@ -175,6 +176,7 @@ export default defineConfig({
               { text: 'Hashing & Release', link: '/shoko-server/settings/hashing-and-release' },
               { text: 'AniDB', link: '/shoko-server/settings/anidb' },
               { text: 'Metadata', link: '/shoko-server/settings/metadata' },
+              { text: 'Airing Schedule', link: '/shoko-server/settings/airing-schedule' },
               { text: 'Collection', link: '/shoko-server/settings/collection' },
               { text: 'Integrations', link: '/shoko-server/settings/integrations' },
               { text: 'Scheduled Actions', link: '/shoko-server/settings/scheduled-actions' },

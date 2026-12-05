@@ -77,6 +77,11 @@ const compatibilityTableData = [
     ShokoServer: '`5.3.3` &mdash; `6.0.0`'
   },
   {
+    Shokofin: '`6.1.1`',
+    Jellyfin: '`10.10.7`+, `10.11.11`+, `12`+',
+    ShokoServer: '`5.3.3`, `6.0.1`'
+  },
+  {
     Shokofin: '`dev`',
     Jellyfin: '`10.10.7`+, `10.11.11`+, `12`+',
     ShokoServer: '`daily`'
@@ -115,6 +120,9 @@ builds included, require at least Jellyfin `10.10.7` or `10.11.11` on those rele
 :::warning Update Shokofin before Shoko Server
 Shokofin `6.1.0` works with both Shoko Server `5.3.3` and `6.0.0`, but Shokofin `6.0.x` doesn't work with Shoko Server
 `6.0.0`. If you're upgrading from Shoko Server `5.3.3`, update Shokofin first and the server after.
+
+Shokofin `6.1.1` works with Shoko Server `5.3.3` and `6.0.1`. Exporting user data to Shoko Server `6.0` needs `6.0.1`, so
+if you're on `6.0.0`, update the server too.
 :::
 
 :::danger Never run stable Shokofin with a Shoko Server development build
