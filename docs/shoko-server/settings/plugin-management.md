@@ -78,6 +78,8 @@ Dependencies also decide what you can switch off:
 
 ## Repositories
 
+![Shoko Server - Settings - Plugin Management - Repositories](/images/shoko-server/shoko-server-settings-plugin-repositories.jpg)
+
 Repositories are where plugins come from. Shoko ships with two of them:
 
 | Repository | What it holds | |

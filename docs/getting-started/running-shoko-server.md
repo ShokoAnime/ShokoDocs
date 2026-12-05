@@ -90,6 +90,8 @@ importing a **large collection**, keep it at its default of **1**. See
 
 ## Plugins
 
+![Shoko Server - First Run - Plugins](/images/shoko-server/shoko-server-first-run-plugins.jpg)
+
 Plugins add metadata sources, release providers and other features to Shoko. This step is optional: you can install
 plugins here, before the server is started for the first time, or later from
 **Settings** → [**Plugin Management**](/shoko-server/settings/plugin-management). It has the same **Installed**,

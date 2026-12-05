@@ -5,6 +5,8 @@ description: "The Airing Schedule settings tab in Shoko's Web UI: the providers 
 
 # Airing Schedule
 
+![Shoko Server - Settings - Airing Schedule](/images/shoko-server/shoko-server-settings-airing-schedule.jpg)
+
 The **Airing Schedule** tab chooses the providers Shoko gets broadcast and streaming times from, for the
 [Airing Schedule](/shoko-server/airing-schedule). It requires Web UI 2.6.1 or later.
 

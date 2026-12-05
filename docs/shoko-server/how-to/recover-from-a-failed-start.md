@@ -21,6 +21,8 @@ For what failure mode is and what usually causes it, see
 
 ## Find Out What Failed
 
+![Shoko Server - Failed Start](/images/shoko-server/shoko-server-failed-start.jpg)
+
 1. Read the message in the box on the status page. It says which kind of failure it is; the most common ones are
    listed under [What Can Cause It](/shoko-server/concepts/setup-mode-and-failure-mode#what-can-cause-it).
 2. If the message isn't enough, open the newest log file. In failure mode the Web UI's [Logs](/shoko-server/logs)
@@ -40,6 +42,8 @@ For what failure mode is and what usually causes it, see
 Then follow the section that fits: a plugin, or the database.
 
 ## Fix a Failed Plugin
+
+![Shoko Server - Failed Start - Plugin Management](/images/shoko-server/shoko-server-failed-start-plugin-management.jpg)
 
 The status page names the plugin and says *"See the plugin for the reason."* Deal with it from **Manage Plugins** on
 the status page (requires Web UI 2.6.1 or later). With an older Web UI, or none at all, use
