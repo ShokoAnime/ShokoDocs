@@ -23,7 +23,8 @@ The plugin will look for '.webm' theme files in a folder called `!AnimeThemes` w
    - The themes will be placed in the "Shorts" folder of their respective series
 
 :::tip
-By default, the plugin appends metadata attributes to the filename, such as `[SPOIL, SUBS]`. If you prefer a cleaner look, you can disable this by unchecking `Provider Settings > Advanced > Append AnimeThemes Tags` in the dashboard's Provider Settings. Note that a fresh "Generate" run is required to rename existing links after changing this setting.
+By default, the plugin appends metadata attributes to the filename, such as `[SPOIL, SUBS]`. If you prefer a cleaner look, you can disable this by unchecking **Provider Settings > Advanced > Append AnimeThemes Tags** in the dashboard's Provider Settings. Note that a fresh "Generate" run is required to rename existing links after changing this setting.
+If you only want themes from AnimeThemes and want to exclude standard OP/ED (`Credits`) files already in your Shoko library, you can also uncheck **Provider Settings > Advanced > Include Standard OP/ED**.
 :::
 
 ## Themes as Series BGM

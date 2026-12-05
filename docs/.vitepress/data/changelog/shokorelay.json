@@ -2,6 +2,38 @@
   "githubLink": "https://github.com/natyusha/ShokoRelay",
   "releases": [
     {
+      "version": "1.0.5",
+      "versionURL": "105",
+      "date": "December 5th, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.5",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Added a Provider Links modal to Provider Settings with click-to-copy base, movie, and /options/ URLs, plus a paste-to-import field supporting schema enum keys and \\uXXXX escaping for multiline or delimited settings like TagOverrides."
+        },
+        {
+          "type": "changed",
+          "text": "Improved per-language metadata overrides for movies, episodes, and collections by falling back across linked TMDB movies, series, and episodes per language before using Shoko's preferred text."
+        },
+        {
+          "type": "added",
+          "text": "Added Include Standard OP/ED (IncludeStandardCredits) under Provider Settings > Advanced to exclude standard library Credits files from the VFS when using AnimeThemes exclusively."
+        },
+        {
+          "type": "changed",
+          "text": "Added per-series batch debouncing to VfsWatcher with a 5-second quiet window and 1-minute maximum coalesce to reduce repeated VFS rebuilds during multi-episode imports."
+        },
+        {
+          "type": "changed",
+          "text": "Ordered /reports/credits CSV rows by AniDB, AniList, TMDB, then other sources."
+        },
+        {
+          "type": "changed",
+          "text": "Updated the README and API documentation, and bumped Shoko.Abstractions to v6.0.1."
+        }
+      ]
+    },
+    {
       "version": "1.0.4",
       "versionURL": "104",
       "date": "December 4th, 2026",

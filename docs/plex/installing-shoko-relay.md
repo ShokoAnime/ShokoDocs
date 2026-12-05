@@ -111,6 +111,7 @@ Enable the following options in Shoko to ensure that Plex has at least one sourc
 - Navigate to **Settings > Metadata Agents**
 - Click **Add Provider** in the Metadata Providers header and supply the following URL:
   - `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay`
+  - This can be quickly copied by clicking the copy icon at the top right of the dashboard's **Provider Settings**
 - Click **Add Agent** in the Metadata Agents header, name it `Shoko Relay` and select it as the primary provider
 - Optional: Under **additional providers** select **Plex NFO Series** then click the **+**
 - Under **additional providers** select **Plex Local Media** then click the **+**
@@ -129,6 +130,7 @@ _See the **Legacy Library Conversion** section below for step-by-step instructio
 - Under **Advanced** simply change the Scanner of the library to **Plex TV Series** and the Agent to **Shoko Relay**
   - You can override Provider Settings on a per-library basis by adding an additional Metadata Provider with `/options/` appended
     - The format is described in [Shoko Relay API / Metadata Provider](/plex/shoko-relay-api#metadata-provider)
+    - You can also copy ready-to-use base/options URLs or import settings back from an `/options/` link via the copy icon in the **Provider Settings** header on the dashboard
     - _When adding multiple `/options/` providers in Plex, include `CustomName=<name>` in the options so each provider gets a unique identifier (defaults to `options`)_
     - _Overrides apply to live metadata requests as well as per-library Collection Generation and Critic Rating tasks (once Plex has queried the `/options/` provider at least once)_
 - Additionally it is highly recommended to set the following Advanced settings:
@@ -137,7 +139,18 @@ _See the **Legacy Library Conversion** section below for step-by-step instructio
   - Collections: **Hide items which are in collections**
   - Seasons: **Hide for single-season series**
 
-:::details Legacy Library Conversion
+::::details Legacy Library Conversion
+
+:::warning
+Before making any changes to your legacy Plex libraries, make sure your watched states are backed up to Shoko:
+
+1. Link your Plex account via **Start Plex Auth** (if not already linked), open **Quick Actions > Watch Sync Menu**, and set **Sync Direction** to **Plex → Shoko**.
+2. Configure **Sync Users** (plus **Extra Plex Users** / **Advanced User Mappings** if applicable) and **Include Ratings** / **Include Progress** / **Ignore Rewatches** as needed ([more info](/plex/controlling-shoko-relay#shoko-actions)).
+3. Enter the legacy library's exact name into **Temporary Library Filter** and click **Dry Run** to verify the matches look right.
+4. Once confirmed, re-open the **Watch Sync Menu** and click **Start Sync** to import your watched history via filename matching.
+
+While the conversion steps below are confirmed to work, several users have run into a Plex UI issue where the agent cannot be changed on a legacy library (the exact cause is unknown). If you encounter this problem, it is much faster to create a new Shoko Relay library instead of troubleshooting it. Once the new library is scanned, open the **Watch Sync Menu**, clear **Temporary Library Filter**, and set **Sync Direction** to **Plex ← Shoko** to restore your backed-up watched states.
+:::
 
 Due to the VFS only containing links to your media, any mismatched negative-season entries (such as `Season -4` / `Other` or other non-standard types) can be cleaned up directly in Plex without touching your source files:
 
@@ -151,7 +164,7 @@ Due to the VFS only containing links to your media, any mismatched negative-seas
 7. Return to the Shoko Relay dashboard and click **Shoko: VFS > Generate** to recreate the deleted VFS links
 8. Run **Scan Library Files** for the relevant libraries in Plex to re-import the decoupled entries
 
-:::
+::::
 
 :::details Legacy Agent Cleanup
 
