@@ -82,10 +82,10 @@ Dependencies also decide what you can switch off:
 
 Repositories are where plugins come from. Shoko ships with two of them:
 
-| Repository | What it holds | |
-| --- | --- | --- |
-| **Shoko Core Repository** | Plugins that are part of the official Shoko organization. | Enabled |
-| **Shoko Community Repository** | Plugins owned by their own authors, curated by the Shoko team. | Disabled |
+| Repository | Manifest URL | What it holds | |
+| --- | --- | --- | --- |
+| **Shoko Core Repository** | `https://shokoanime.com/core-plugin-manifest.json` | Plugins that are part of the official Shoko organization. | Enabled |
+| **Shoko Community Repository** | `https://shokoanime.com/community-plugin-manifest.json` | Plugins owned by their own authors, curated by the Shoko team. | Disabled |
 
 Both are added the first time your server starts with them, and only that once: if you remove one, it stays removed
 until you click **Restore Defaults**, which adds back the repositories shipped with the server that are missing, in the
