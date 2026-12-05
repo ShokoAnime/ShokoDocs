@@ -88,6 +88,22 @@ importing a **large collection**, keep it at its default of **1**. See
 [Import a Large Collection](/shoko-server/how-to/import-a-large-collection).
 :::
 
+## Plugins
+
+Plugins add metadata sources, release providers and other features to Shoko. This step is optional: you can install
+plugins here, before the server is started for the first time, or later from
+**Settings** → [**Plugin Management**](/shoko-server/settings/plugin-management). It has the same **Installed**,
+**Browse**, **Updates** and **Repositories** sections as that tab.
+
+A plugin installed, updated, enabled or disabled here only takes effect once the server is restarted. Click
+**Restart Server** on the step, and once the server is back the wizard returns to it, with your setup so far kept.
+When the server can't restart itself, the step offers **Shut Down** instead, so you can start it again by hand.
+
+:::info Web UI 2.6.1
+The **Plugins** step requires Web UI 2.6.1 or later. With an older Web UI, **Metadata Sources** goes straight on to
+**Start Server**, and plugins are installed from **Settings** once the server has started.
+:::
+
 ## Start Shoko Server
 
 ![Shoko Server - First Run - Start Server](/images/shoko-server/shoko-server-first-run-starting-server.jpg)
@@ -96,8 +112,11 @@ With the initial configuration complete, it's time to start Shoko Server. Click 
 the process, which should only take a few minutes.
 
 If the start fails, the status line shows why, and the wizard can't go on. Fix the cause, then restart Shoko Server.
-See [Setup Mode & Failure Mode](/shoko-server/concepts/setup-mode-and-failure-mode) for what to look at. If you're
-stuck, we recommend joining our Discord server for assistance in resolving the issue.
+**Server Status** opens the status page with the full message and a way to restart, and **Manage Plugins** lets you
+disable, update or uninstall a plugin that failed (both require Web UI 2.6.1 or later). See
+[Recover from a Failed Start](/shoko-server/how-to/recover-from-a-failed-start) and
+[Setup Mode & Failure Mode](/shoko-server/concepts/setup-mode-and-failure-mode) for what to look at. If you're stuck,
+we recommend joining our Discord server for assistance in resolving the issue.
 
 ## Managed Folders
 
