@@ -156,11 +156,11 @@ GET  /metadata/{ratingKey}/extras                              -> GetMetadataExt
     - The format is as follows: `tv.plex.agents.custom.shoko.{customName}` and `tv.plex.agents.custom.shoko.movie.{customName}`, defaulting to `options` (`tv.plex.agents.custom.shoko.options`).
   - To add multiple `/options/` providers in Plex, set `CustomName=<name>` inside the overrides (e.g. `.../options/CustomName=english;SeriesTitleLanguage=EN;TmdbImageLanguage=EN`).
     - Non-alphanumeric characters are normalized to `-`.
-  - Any setting under `#region Provider Config` in [RelayConfig.cs](https://github.com/natyusha/ShokoRelay/blob/master/ShokoRelay/Config/RelayConfig.cs) can be overridden per-request. Semicolons are used as delimiters.
+  - Any setting under `#region Provider Config` in [RelayConfig.cs](https://github.com/natyusha/ShokoRelay/blob/master/ShokoRelay/Config/RelayConfig.cs) can be overridden per-request.
+    - Semicolons are used as delimiters (multiline or delimiter-containing values such as `TagOverrides` support `\uXXXX` escapes).
   - Per-agent `/options/{overrides}` strings are cached by agent identifier in `agent_overrides.cache`.
     - This allows per-library Collection Generation and Critic Rating tasks to honour each library's overrides automatically once Plex has queried the `/options/` provider.
   - Settings primarily utilized by global tasks (e.g., `Sync`, `VFS`) fall outside the scope of Plex's per-library overrides and fallback to the globally configured dashboard values.
-  - These settings will fallback to the globally configured dashboard values.
 - TMDB episode-numbering is honoured when enabled (uses `IShokoEpisode.GetLinkedEpisodes(MetadataSource.TMDB)`).
 - Hidden episodes are excluded from all metadata results.
 - Supported `RatingKey` formats:
@@ -295,6 +295,7 @@ GET  /vfs/tree?refresh={true|false}                            -> GetVfsTree
 - When importing local metadata images, files named `Specials.<ext>` are renamed to `Season-Specials-Poster.<ext>` in the VFS.
 - Any folder name listed in the `Folder Exclusions` setting (plus system folders like `!AnimeThemes`) is ignored during VFS generation.
   - If `PlexLocalExtras` is enabled, all folders and files matching Plex local extra formatting will be ignored as well.
+  - If `IncludeStandardCredits` is disabled, standard AniDB `Credits` (OP/ED) episodes from your library are omitted from `Shorts/` unless remapped by an override or ordering.
 - Overrides allow grouping multiple AniDB IDs under a single primary Shoko Series ID for Plex.
   - Secondary IDs must specify a `;S##E##` coordinate suffix (e.g. `2369,4515;S00E101`) when they do not share the same TMDB link as the primary.
 - `VfsWatcher` automatically triggers batch VFS builds when file events are detected.
