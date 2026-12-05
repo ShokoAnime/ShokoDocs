@@ -39,8 +39,8 @@ something out to save space:
 | In the data folder | What it holds | Copy it? |
 | --- | --- | --- |
 | `settings-server.json` | The server's settings, including your AniDB login | Yes |
-| `SQLite` | The database, on a default install, and the queue's own database, which stays here even with MySQL/MariaDB or SQL Server | Yes |
-| `metadata-registry.json` | How the database refers to each metadata source. It must match the database | Yes, always together with the database |
+| `SQLite` | The database, on a default install, and the queue's own database, which stays here even with MySQL/MariaDB or SQL Server. See [which file is which](#which-file-is-the-database) | Yes |
+| `metadata-registry.json` | Shoko Server 6.0 and later. How the database refers to each metadata source. It must match the database | Yes, always together with the database |
 | `data` | The plugins' own databases | Yes |
 | `configuration` | The plugins' settings, and some of the server's own | Yes |
 | `plugins` | The plugins you installed. The plugins that ship with the server aren't kept here | Yes, or install them again afterwards |
@@ -55,7 +55,27 @@ something out to save space:
 :::info MySQL/MariaDB and SQL Server
 With one of these, the database lives on the database server, not in the data folder. Back it up with that server's
 own tools, at the same time as the data folder, and restore both together. The data folder still holds the settings,
-the plugins' databases and `metadata-registry.json`, which must match the database.
+the plugins' databases and, from Shoko Server 6.0, `metadata-registry.json`, which must match the database.
+:::
+
+### Which File Is the Database?
+
+The `SQLite` folder holds two databases, and their names depend on the version your install started on, because an
+upgrade keeps the names it found:
+
+| | Installed on 6.0 or later | Upgraded from 5.x |
+| --- | --- | --- |
+| The database: your collection, users, links and watched states | `Shoko.db3` | `JMMServer.db3` |
+| The queue's database: only the jobs waiting to run | `Queue.db3` | `Quartz.db3` |
+
+The database is the one that matters. If you lose the queue's database, the server makes a new, empty one and only the
+waiting jobs are gone. To be sure, read the names from `settings-server.json`: the database is
+`Database.SQLite_DatabaseFile` (`DB_SQLITE_FILENAME` in Docker) inside the `Database.MySqliteDirectory` folder, and the
+queue's database is `Queue.SQLiteFilePath` (`QUEUE_SQLITE_FILE`), relative to the data folder.
+
+:::tip Upgrading from 5.x
+After the upgrade, `Quartz.db3` is the new queue's database, not a leftover from 5.x, and `JMMServer.db3` is still your
+database. Don't delete or swap either.
 :::
 
 ## Back Up
@@ -84,8 +104,8 @@ detected. Database backup in progress..."* while it runs.
 - **Where it goes:** the `DatabaseBackup` folder in the data folder. On SQL Server, the database copy itself is
   written to that server's own default backup folder instead, while the other two parts still go to `DatabaseBackup`.
 - **What it contains:** a copy of the database (a `.db3` file for SQLite, a `.sql` dump for MySQL/MariaDB, a `.bak`
-  file for SQL Server) named after the database version and the date. Next to it, under the same name, are a
-  `<name>.metadata-registry.json` file and a `<name>.plugin-data` folder with the plugins' databases.
+  file for SQL Server) named after the database version and the date. From Shoko Server 6.0, next to it under the same
+  name, are a `<name>.metadata-registry.json` file and a `<name>.plugin-data` folder with the plugins' databases.
 - **What it doesn't contain:** your images, plugins, plugin settings and the server's settings. When an upgrade changes
   the settings file, the old one is copied to the `SettingsBackup` folder.
 
@@ -109,10 +129,11 @@ This puts the database back as it was right before an upgrade, so anything done 
 Server version you had before that upgrade, or start the current version on it to run the upgrade again.
 
 1. **Stop Shoko Server.**
-2. In the `SQLite` folder, rename the current database file and remove its `-wal` and `-shm` files, if there are any.
+2. In the `SQLite` folder, rename the current [database file](#which-file-is-the-database) (`Shoko.db3` or
+   `JMMServer.db3`, not the queue's) and remove its `-wal` and `-shm` files, if there are any.
 3. Copy the `.db3` file from `DatabaseBackup` into the `SQLite` folder, under the name of the file you renamed.
-4. Copy `<name>.metadata-registry.json` from `DatabaseBackup` into the data folder as `metadata-registry.json`,
-   replacing the one there.
+4. If there's a `<name>.metadata-registry.json` in `DatabaseBackup`, copy it into the data folder as
+   `metadata-registry.json`, replacing the one there. Backups taken before Shoko Server 6.0 don't have one.
 5. If there's a `<name>.plugin-data` folder, rename the data folder's `data` folder (for example to `data.old`) and put
    a copy of `<name>.plugin-data` in its place, named `data`. Don't copy it over the old one: leftover `-wal` and
    `-shm` files there don't belong to the backup.
