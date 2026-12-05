@@ -2,6 +2,50 @@
   "githubLink": "https://github.com/ShokoAnime/Shokofin/",
   "releases": [
     {
+      "version": "6.1.1",
+      "versionURL": "611",
+      "date": "December 5th, 2026",
+      "link": "https://github.com/ShokoAnime/Shokofin/releases/tag/v6.1.1",
+      "changes": [
+        {
+          "type": "breaking",
+          "text": "Works with Shoko Server 5.3.3 and 6.0.1. Exporting user data to Shoko Server 6 needs Shoko Server 6.0.1."
+        },
+        {
+          "type": "fixed",
+          "text": "Exporting user data to Shoko Server 6."
+        },
+        {
+          "type": "fixed",
+          "text": "Seasons, and their episodes, being deleted even though they have local files."
+        },
+        {
+          "type": "fixed",
+          "text": "Local alternate versions being deleted when merging versions on Jellyfin 12."
+        },
+        {
+          "type": "fixed",
+          "text": "New files not showing up after an import because of stale cached file data."
+        },
+        {
+          "type": "fixed",
+          "text": "Shokofin still treating Shoko Server as 5.3.3 after it was upgraded to 6.0 while Jellyfin was running."
+        },
+        {
+          "type": "fixed",
+          "text": "Movie series shown as shows not being added to their group's collection."
+        },
+        {
+          "type": "fixed",
+          "text": "The VFS root staying ignored after a failed VFS generation."
+        },
+        {
+          "type": "fixed",
+          "text": "Descriptions being cut off at words like \"resources\" when removing source lines."
+        }
+      ]
+    },
+    {
       "version": "6.1.0",
       "versionURL": "610",
       "date": "November 27th, 2026",

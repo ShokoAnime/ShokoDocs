@@ -68,7 +68,8 @@ rescan: they drop the records of files they can't reach, as
 
 Plugins you installed came along too, and the ones that ship with the server come with the new install. Moving
 between Windows and Linux or Docker, a plugin built for only one of them can't load on the other, and the server stops
-in failure mode naming it. The Web UI only shows a status page then, so fix the plugin as
+in failure mode naming it. Fix the plugin from the status page's **Manage Plugins** (requires Web UI 2.6.1 or later;
+with an older Web UI, through the API), as
 [Recover from a Failed Start](/shoko-server/how-to/recover-from-a-failed-start) describes, then restart.
 
 ## Check That It Worked

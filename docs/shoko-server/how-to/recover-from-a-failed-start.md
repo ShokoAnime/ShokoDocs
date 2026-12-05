@@ -16,10 +16,12 @@ For what failure mode is and what usually causes it, see
 
 - Leave the server running while you fix things. A failed plugin can only be dealt with while the server is still
   up in failure mode.
-- Until the start succeeds, anyone who can reach the server's port can use these routes without signing in, so do
+- Until the start succeeds, anyone who can reach the server's port can manage its plugins without signing in, so do
   this from your own network and don't leave the server sitting in failure mode.
 
 ## Find Out What Failed
+
+![Shoko Server - Failed Start](/images/shoko-server/shoko-server-failed-start.jpg)
 
 1. Read the message in the box on the status page. It says which kind of failure it is; the most common ones are
    listed under [What Can Cause It](/shoko-server/concepts/setup-mode-and-failure-mode#what-can-cause-it).
@@ -41,9 +43,32 @@ Then follow the section that fits: a plugin, or the database.
 
 ## Fix a Failed Plugin
 
-The status page names the plugin and says *"See the plugin for the reason."* The Web UI doesn't offer **Plugin
-Management** in failure mode, but the server's plugin routes still answer, without an API key, so you deal with the
-plugin through [Swagger](/api/use-the-api-with-swagger) on the same server.
+![Shoko Server - Failed Start - Plugin Management](/images/shoko-server/shoko-server-failed-start-plugin-management.jpg)
+
+The status page names the plugin and says *"See the plugin for the reason."* Deal with it from **Manage Plugins** on
+the status page (requires Web UI 2.6.1 or later). With an older Web UI, or none at all, use
+[the API](#through-the-api) instead.
+
+1. Click **Manage Plugins** on the status page. It opens **Plugin Management** without signing in, with the message
+   from the status page at the top.
+2. On **Installed**, the plugins that failed come first, with a **Failed** badge and the reason after
+   **Failed to start:**.
+3. Do one of these:
+   - **Disable it** with the power icon.
+   - **Uninstall it** with the trash icon.
+   - **Replace it** with a build that fits your server: **Updates** lists the updates of plugins that aren't loaded,
+     failed ones included, and **Browse** installs any release from your
+     [repositories](/shoko-server/settings/plugin-management#repositories).
+4. Click **Restart Server** on the same page, or see [Restart the Server](#restart-the-server) when it isn't there.
+   The plugins you changed are listed after **Waiting for a restart:** until then.
+
+**Back to Status** takes you back to the status page.
+
+### Through the API
+
+The server's plugin routes answer in failure mode without an API key, so you can also deal with the plugin through
+[Swagger](/api/use-the-api-with-swagger) on the same server. Use this with a Web UI older than 2.6.1, which has no
+**Manage Plugins**, or without a Web UI.
 
 1. Open `http://<your-server>:8111/swagger/`. If you've set a
    [setup token](/shoko-server/concepts/setup-mode-and-failure-mode#protect-them-with-a-setup-token), enter it under
@@ -57,7 +82,7 @@ plugin through [Swagger](/api/use-the-api-with-swagger) on the same server.
      the same ones **Plugin Management** uses.
 4. [Restart the server](#restart-the-server).
 
-If another enabled plugin requires the one you're disabling or uninstalling, the request is refused and names the
+Either way, if another enabled plugin requires the one you're disabling or uninstalling, it's refused and names the
 plugins in the way, the same as in
 [Plugin Management](/shoko-server/settings/plugin-management#plugins-that-need-other-plugins). Deal with those first,
 or with all of them.
@@ -82,10 +107,11 @@ That doesn't happen when you've pinned the newest version.
 
 Failure mode always ends with a restart. The start never picks itself back up, even once the cause is gone.
 
-- If the status page has a **Restart Server** button, click it. It's there when your install lets the server restart
-  itself, which the Docker image does by default.
+- If the status page, or **Manage Plugins**, has a **Restart Server** button, click it. It's there when your install
+  lets the server restart itself, which the Docker image does by default.
 - Otherwise restart it the way you started it: restart the Docker container, or on Windows choose **Exit** from the
-  tray icon and start Shoko Server again.
+  tray icon and start Shoko Server again. When the server can't restart itself but can shut down, **Manage Plugins**
+  offers **Shut Down** instead, so you only have to start it again.
 
 The status page keeps checking the server while it restarts and takes you back into the Web UI once it's up. If it
 was the first-run setup that failed, the server comes back in setup mode: reload the Web UI to get to the sign-in page
@@ -100,8 +126,8 @@ with **Continue**, and go through the wizard again.
 
 ## If It Didn't Work
 
-- **The same message comes back.** The cause is still there. For a plugin, check that the request in
-  [Fix a Failed Plugin](#fix-a-failed-plugin) succeeded, and that no other plugin failed alongside it: the status page
+- **The same message comes back.** The cause is still there. For a plugin, check that the change in
+  [Fix a Failed Plugin](#fix-a-failed-plugin) went through, and that no other plugin failed alongside it: the status page
   names every plugin that failed.
 - **A different plugin fails now.** Plugins can depend on each other. Read its reason the same way and deal with it too.
 - **The server exits instead of coming up in failure mode.** See below.
@@ -110,7 +136,7 @@ with **Continue**, and go through the wizard again.
 Sometimes a plugin takes the start down before the web server is up, so there's no failure mode to show: the server
 exits, and a Docker container set to restart starts it again. When Shoko can tell which plugin was behind that, it
 writes the plugin down before exiting. The next start leaves that plugin out and comes up in failure mode, with the
-status page naming the plugin. Its reason, read with `GET /api/v3/Plugin` as in
+status page naming the plugin. Its reason, shown in **Manage Plugins** or read with `GET /api/v3/Plugin` as in
 [Fix a Failed Plugin](#fix-a-failed-plugin), starts with *"The plugin stopped the server from starting the last
 time, …"*.
 
