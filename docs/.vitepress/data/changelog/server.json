@@ -2,6 +2,62 @@
   "githubLink": "https://github.com/ShokoAnime/ShokoServer/",
   "releases": [
     {
+      "version": "6.0.1",
+      "versionURL": "601",
+      "date": "December 5th, 2026",
+      "link": "https://github.com/ShokoAnime/ShokoServer/releases/tag/v6.0.1",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Only admins can change the server-wide Plex libraries and server through the legacy Plex plugin (GHSA-cm5q-38wm-q234)."
+        },
+        {
+          "type": "added",
+          "text": "Recovery from a corrupted SQLite database: a corruption found while running turns the database read-only, and the next start salvages what it can and rebuilds it."
+        },
+        {
+          "type": "changed",
+          "text": "AniDB HTTP requests AniDB refused are no longer retried, and a refused MyList export suspends only the MyList export."
+        },
+        {
+          "type": "fixed",
+          "text": "Files that lost their AniDB links, or whose anime was not fetched yet, get their links back."
+        },
+        {
+          "type": "fixed",
+          "text": "Preferred posters mixed up by the 6.0 upgrade are repaired."
+        },
+        {
+          "type": "fixed",
+          "text": "Metadata matching treats an entry that began long before the anime as an earlier season, and keeps the seasons unmatched episodes are dated in."
+        },
+        {
+          "type": "fixed",
+          "text": "Files auto-management finds redundant are deleted, not only their records, and the dashboard counts duplicate files like the duplicate files page."
+        },
+        {
+          "type": "fixed",
+          "text": "A relocation is refused when the destination holds another release's file."
+        },
+        {
+          "type": "fixed",
+          "text": "Renamer settings are imported by name when migrating from 5.x."
+        },
+        {
+          "type": "fixed",
+          "text": "Several fixes for managed folders, groups, the MyList sync, log rotation and the tray app's failed starts."
+        },
+        {
+          "type": "fixed",
+          "text": "Plugin upgrades on start reach plugins that require the server, and repositories follow the default stale time unless one is set."
+        },
+        {
+          "type": "added",
+          "text": "For plugins: why an optional dependency was not given, API token lookup, playback positions on a longer timeline, and registering telemetry sources."
+        }
+      ]
+    },
+    {
       "version": "6.0.0",
       "versionURL": "600",
       "date": "November 27th, 2026",
