@@ -115,6 +115,12 @@ picked up and registered transient, so keep the action a thin shell over a servi
 - **`Validate(token)`** refuses a run that can't work right now. It's asked again in the queue just before `Execute`,
   since the first answer can be hours old by then, and a refusal there skips the run.
 - **Report progress and honour the token.** Progress is 0 to 100.
+- **Let the queue hold a run that has to wait.** Each action's runs are a queue job type of their own, so the queue
+  attributes from `Shoko.QueueProcessor` on the action class apply to them: `[NetworkRequired]` holds a run until the
+  network is back, `[DisallowConcurrencyGroup]` keeps it apart from the jobs sharing the group, and `[JobPriority]`
+  ranks it. A held run starts as soon as it can, where a `Validate` refusal skips it until the next trigger. A
+  [suspension](/writing-plugins/metadata-sources#when-the-service-won-t-answer) holds the runs of an action it names.
+  Shoko Server 6.0.2 and later.
 
 :::danger Two Ways to Stop the Server Starting
 A type that implements both `IScheduledAction` and `IExecutableAction` fails startup, as does a `MinimumInterval` that
@@ -143,7 +149,10 @@ native libraries behind to clash with the server's.
 Implement `IQueueJob` directly. The server's own `BaseJob` types are internal to it. Jobs are discovered from your
 assembly, so there's nothing to register, and `IQueueScheduler` queues them. The exception is a generic job class,
 which the scan skips: register each closed version with `services.AddQueueJobTypes([...])` and queue it through the
-`Type` overloads.
+`Type` overloads. Mark the generic class `[JobAttributesFromTypeArgument]` and each closed version also carries its
+type argument's attributes, so the type it runs for declares the concurrency, acquisition needs, priority and retry
+policy of its jobs; an attribute a type carries once is the argument's when it has one. The job key attributes stay
+the job's own. Shoko Server 6.0.2 and later.
 
 Jobs are deduplicated by a key built from the job type's full name and the members you mark with `[JobKeyMember]` —
 or, when you mark none, every primitive property except those you mark `[JobKeyIgnore]` — so two jobs with the same

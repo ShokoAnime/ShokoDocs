@@ -143,6 +143,10 @@ the providers are registered at start-up.
 Leave `reason` unset unless the service told you something a client couldn't word from the kind alone, since the core
 adds no text of its own.
 
+`HeldProviderTypes` may also name a [scheduled action](/writing-plugins/actions-and-jobs#scheduled-actions) class of
+yours, or the `IScheduledActionProvider` handing actions out, to hold their runs while the service won't answer.
+Shoko Server 6.0.2 and later.
+
 ## Your Own Kinds of Entry
 
 A plugin can invent kinds the server holds nothing for, such as a media server's own libraries. Implement
