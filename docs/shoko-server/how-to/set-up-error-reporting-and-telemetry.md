@@ -18,7 +18,9 @@ Both are set with [environment variables](/shoko-server/how-to/use-environment-v
 ## Error Reports
 
 By default, Shoko Server sends half of its errors to the Shoko team's Sentry, along with the errors of the first-party
-plugins. Reports hold error messages and the details needed to fix them, not your collection or what you watch; see
+plugins. Reports hold the error and the details needed to fix it, including the log lines leading up to it, which can
+name your video files' paths, their titles and your Shoko users. An error while Shoko was answering a request also
+carries the address asked for, with the host you connected through, an IP address or a domain name. See
 [Data Collection](/getting-started/running-shoko-server#data-collection). This is only about the server: the Web UI
 reports its own errors separately.
 

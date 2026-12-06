@@ -511,3 +511,22 @@ repository pick it up when they sync, and people either upgrade from the **Updat
 
 Keep the plugin's `Guid` stable across releases. It's how the server knows an update is an update, rather than a
 different plugin.
+
+## Logs and Error Reports
+
+Shoko Server can [send error reports](/shoko-server/how-to/set-up-error-reporting-and-telemetry#error-reports) to the
+Shoko team, and does by default. Only the server's errors and those of the first-party plugins are sent, so your
+plugin's errors stay on the user's machine unless they send reports to a server of their own and list your plugin
+there.
+
+An error counts as your plugin's when your code threw it, or when your plugin's logger wrote it. That holds even when
+the exception came from the server, such as a server call your plugin caught and logged.
+
+Your log lines at `Information` and above can still travel along as context on a report the server sends, as the
+server's own lines do. You don't need to log differently for that, but keep secrets (API keys, tokens, passwords) out
+of those levels, as you would for the log files. User names, titles and paths are fine.
+
+::: info Shoko Server 6.0.1 and earlier
+These versions tell a plugin's errors apart by where the exception was thrown only. An error your plugin logs for an
+exception thrown by the server, or inside .NET's reflection, is sent as the server's.
+:::
