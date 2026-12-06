@@ -114,6 +114,8 @@ detects in your source, which it adds on top of whatever was stated. A plain bui
 | Name | `PluginName` | `--name` | `name` |
 | Overview | `PluginOverview` | `--overview` | `overview` |
 | Tags | `PluginTags` | `--tags` | `tags` |
+| Documentation | `PluginDocsUrl` | `--docs-url` | `docs_url` |
+| Issue tracker | `PluginIssuesUrl` | `--issues-url` | `issues_url` |
 | Dependencies | `PluginDependency` items, or `PluginDependencies` | `--dependencies` | — |
 
 The properties are ordinary MSBuild ones, so they go in a `PropertyGroup` in your `.csproj`:
@@ -127,6 +129,12 @@ The properties are ordinary MSBuild ones, so they go in a `PropertyGroup` in you
 
 Dependencies are the exception in that table: they never come from the manifest, only from the project or the command
 line. See [Depending on Another Plugin](#depending-on-another-plugin).
+
+The documentation and issue tracker addresses are where people go to read about your plugin and to report a problem
+with it. Both are optional, and both need `Shoko.BuildTools` 0.10.0 or `Shoko.BuildTools.Targets` 0.9.0 and Shoko
+Server 6.0.2 or later. They're stamped into the plugin, so an installed plugin has them even when it came from a zip
+or no repository lists it. The server shows an installed plugin's own addresses and a package's manifest's, and never
+mixes the two.
 
 State nothing anywhere and the build still manages: with no manifest, the ID, name and description are read out of your
 plugin class's source with Roslyn. A literal `Guid` is read as it stands, and an ID it can only reach through a
@@ -241,6 +249,8 @@ The manifest describes the plugin and its releases:
   "overview": "What it does, in a sentence.",
   "authors": "Your Name",
   "repository_url": "https://github.com/you/Shoko.Plugin.MyPlugin",
+  "docs_url": "https://example.org/my-plugin/docs",
+  "issues_url": "https://github.com/you/Shoko.Plugin.MyPlugin/issues",
   "tags": ["example"],
   "thumbnail_url": "https://example.org/my-plugin/thumbnail.png",
   "icon_url": "https://example.org/my-plugin/icon.png",
