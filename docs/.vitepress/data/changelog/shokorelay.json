@@ -2,6 +2,46 @@
   "githubLink": "https://github.com/natyusha/ShokoRelay",
   "releases": [
     {
+      "version": "1.0.6",
+      "versionURL": "106",
+      "date": "December 6th, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.6",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Fixed Plex HTTP API exact title matches by URI-encoding the first equal sign (== as %3D=)."
+        },
+        {
+          "type": "fixed",
+          "text": "Fixed collection assignment to preserve excluded third-party collections and propagate collection name capitalization changes from Shoko to Plex."
+        },
+        {
+          "type": "fixed",
+          "text": "Prevented solo multi-part movies from creating unwanted collections in TV Show libraries."
+        },
+        {
+          "type": "added",
+          "text": "Expanded VFS override coordinate syntax to support open-ended * wildcards (for example, 1187-*s34) and default to episode 1 when e# is omitted."
+        },
+        {
+          "type": "changed",
+          "text": "Improved responsiveness and caching for /options/ libraries across metadata requests and collection generation tasks."
+        },
+        {
+          "type": "added",
+          "text": "Added cached /options/ status reporting for discovered libraries in the Plex discovery report."
+        },
+        {
+          "type": "fixed",
+          "text": "Fixed completed task toasts so they reliably display across all open dashboard tabs."
+        },
+        {
+          "type": "changed",
+          "text": "Updated the Provider Links button icon and refreshed documentation."
+        }
+      ]
+    },
+    {
       "version": "1.0.5",
       "versionURL": "105",
       "date": "December 5th, 2026",
