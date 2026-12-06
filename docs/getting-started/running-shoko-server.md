@@ -168,17 +168,16 @@ We prioritize improving our software while respecting your privacy. To achieve t
 a third-party service that helps us track errors and monitor performance. This approach allows us to enhance
 Shoko's functionality based on real-world usage.
 
-We understand concerns around data privacy and want to be transparent about what we collect. The information we
-gather is strictly related to Shoko's performance, such as error messages and usage metrics. This data helps us
-quickly address issues and enhance the software's stability and user experience. Our focus is solely on improving
-Shoko, not on collecting personal details.
+We understand concerns around data privacy and want to be transparent about what we collect. An error report holds
+the error itself, where in Shoko it happened, and the log lines leading up to it. Those log lines are what make most
+errors fixable, and they can include the paths of your video files, the anime titles in them, and the names of your
+Shoko users. When the error happened while Shoko was answering a request, the report also includes the address that
+was asked for. That address carries the host you connected to Shoko through: an IP address, or a domain name if you
+use one.
 
-Rest assured, we don't collect any personal information that could identify you. We're not interested in the titles
-in your collection or what you watch. Our focus is solely on enhancing Shoko's performance, using non-personal,
-aggregate data to guide our improvements. Your privacy is important to us, and we stick to collecting only what we
-need to make Shoko work better for you.
-
-To turn error reports off, or send them to a Sentry-compatible server of your own, see
+We use them only to find and fix the problem in front of us. We don't collect your watch history or build a picture of
+your collection, and we don't sell or share reports with anyone. If you'd rather not send any of this, you can turn
+error reports off, or send them to a Sentry-compatible server of your own; see
 [Set Up Error Reporting & Telemetry](/shoko-server/how-to/set-up-error-reporting-and-telemetry).
 
 :::info Additional Information on Data Collection
