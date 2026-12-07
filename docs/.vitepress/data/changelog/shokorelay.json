@@ -2,6 +2,46 @@
   "githubLink": "https://github.com/natyusha/ShokoRelay",
   "releases": [
     {
+      "version": "1.0.7",
+      "versionURL": "107",
+      "date": "December 7th, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.0.7",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Added a bidirectional option to the watched state sync API to sync both directions sequentially in one run."
+        },
+        {
+          "type": "added",
+          "text": "Added scheduled actions for Shoko-to-Plex and bidirectional watched state syncing."
+        },
+        {
+          "type": "added",
+          "text": "Added scheduled actions for VFS Audit, Purging Missing Files, and Theme.mp3 Audit."
+        },
+        {
+          "type": "added",
+          "text": "Added a scheduled action for Theme.mp3 generation, with an AnimeThemesMp3Folders setting to restrict generation to specific folders."
+        },
+        {
+          "type": "added",
+          "text": "Added a scheduled action to automatically download the 10 most recently added AnimeThemes videos that are not already downloaded."
+        },
+        {
+          "type": "fixed",
+          "text": "Improved VFS link error handling and diagnostic reporting for failed links."
+        },
+        {
+          "type": "changed",
+          "text": "Updated documentation and dashboard help links."
+        },
+        {
+          "type": "changed",
+          "text": "Split some larger C# files into smaller files."
+        }
+      ]
+    },
+    {
       "version": "1.0.6",
       "versionURL": "106",
       "date": "December 6th, 2026",
