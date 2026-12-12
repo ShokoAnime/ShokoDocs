@@ -20,13 +20,14 @@ After [installing Shoko Relay](/plex/installing-shoko-relay), use the plugin das
 - When **Auto Scrobble** is enabled Plex's [webhook](https://support.plex.tv/articles/115002267687-webhooks/) will be used to forward scrobble events to shoko
 - This can be enabled in the Plex Web/Desktop App under **Settings > Webhooks**
   - Click **Add Webhook** and enter: `http(s)://{ShokoHost}:{ShokoPort}/api/plugin/ShokoRelay/plex/webhook`
+  - This can be quickly copied from the **Provider Links** modal by clicking the link button (to the left of the settings help) at the top right of the dashboard's **Provider Settings**
   - Click **Save Changes** to complete the process
 - The webhook respects the **Include Ratings**, **Include Progress**, **Ignore Rewatches**, and **Sync Users** settings in the **Sync Watched States Menu**
   - When **Ignore Rewatches** is enabled, `media.scrobble` webhooks are skipped for episodes already marked watched in Shoko so original watch dates are not overwritten
   - **Sync Users** defaults to "None" and must be configured before the webhook will function
-  - For clarity "All" users means both the admin and the configured extra Plex users
-- Managed and regular Plex users must be added to **Extra Plex Users** or **Advanced User Mappings** if you wish them to be included
-  - **Advanced User Mappings** allows scrobbling to specific Shoko users when **Sync Users** is set to **All** or **Advanced** (available in the "Watch Sync Menu")
+  - For clarity "All" users means both the admin and all users configured under **User Mappings**
+- Managed and regular Plex users must be added to **User Mappings** if you wish them to be included (available in the "Watch Sync Menu")
+  - **User Mappings** allows scrobbling to specific Shoko users when **Sync Users** is set to **All** or **Mapped**
 - _Requires Plex authentication **and** a Plex Pass subscription_
 
 ### Scheduling
@@ -46,10 +47,12 @@ After [installing Shoko Relay](/plex/installing-shoko-relay), use the plugin das
 - **Import Int.** An input which will schedule Shoko to import new or unrecognized files every `N` hours
   - Make sure **Settings > Scheduled Actions > Download Missing Linked Metadata** has no triggers (manual only) if you use this
 - The scheduled tasks above can be disabled by setting their configured interval to `0`.
+  - If triggers are added or modified directly in Shoko's **Settings > Scheduled Actions**, Shoko Relay treats that action's schedule as trumped which will highlight and disable them
+  - The trumped actions (which can only apply to `Plex Int.`, `Sync Int.`, or `Import Int.`) will remain that way until the action is set back to **Manual Only** (no triggers) in Shoko's WebUI.
 
 #### Run Plex Automation Now
 
-The button in the top right of the Automation Controls panel will run all three Plex automations sequentially without waiting for the scheduled interval.
+The button in the top right of the "Automation Controls" panel will run all three Plex automations sequentially without waiting for the scheduled interval.
 
 ## Quick Actions
 
@@ -100,16 +103,15 @@ Applying a hyphenated suffix to the image that matches Plex's naming conventions
 ### Shoko Actions
 
 - **Run Import** A button which will make shoko rescan all managed folders for new or unrecognized files
-- **Watch Sync Menu** A button which opens a modal (Sync Watched States Menu) allowing for watched state syncing from Plex to Shoko or Shoko to Plex
-  - When **Ignore Rewatches** is enabled, `Plex → Shoko` syncs resolve the earliest recorded Plex play timestamp from `/status/sessions/history/all`
+- **Watch Sync Menu** A button which opens a modal (Sync Watched States Menu) allowing for watched state syncing (`Plex ➡ Shoko`, `Plex ⬅ Shoko`, or `Plex ⬌ Shoko`)
+  - When **Ignore Rewatches** is enabled, `Plex ➡ Shoko` syncs resolve the earliest recorded Plex play timestamp from `/status/sessions/history/all`
     - This applies to unwatched Shoko episodes and also causes `media.scrobble` webhooks to ignore episodes already watched in Shoko
-  - This includes any users configured under **Extra Plex Users** in the "Plex Authentication" section unless the **Sync Users** setting excludes them
-  - There is also an **Advanced User Mappings** input available in the modal itself which accepts pipe-delimited groups mapping a Shoko username to one or more Plex users
-    - The formatting is as follows: `ShokoUser,PlexUser1;PIN,PlexUser2|ShokoUser2,PlexUser3`
+  - There is also a **User Mappings** section available in the modal itself, showing per-Shoko-user inputs and a **Detect Plex Users** picker
+    - This includes a raw-string toggle for `ShokoUser,PlexUser1;PIN,PlexUser2|ShokoUser2,PlexUser3` formatting
     - The only time a PIN is needed is when a Plex home user has one set. Shared accounts do not require one.
-  - When syncing from Plex to Shoko the **Temporary Library Filter** can also be used to import watched states from non-Shoko Relay libraries via physical filename matching
-  - When syncing from Shoko to Plex with **Include Ratings** enabled, both watched and unwatched Plex items are queried so ratings on already-watched episodes can also be updated
-    - This makes Shoko→Plex syncs significantly slower on large libraries
+  - When syncing `Plex ➡ Shoko` the **Temporary Library Filter** can also be used to import watched states from non-Shoko Relay libraries via physical filename matching
+  - When syncing `Plex ⬅ Shoko` with **Include Ratings** enabled, both watched and unwatched Plex items are queried so ratings on already-watched episodes can also be updated
+    - This makes `Plex ⬅ Shoko` syncs significantly slower on large libraries
   - _Requires Plex authentication_
 - **Purge Missing** A button which will remove files that are no longer present from Shoko
   - If **Empty Plex Trash Threshold** is configured under **Provider Settings > Advanced**, this will safely empty the trash for your Plex libraries

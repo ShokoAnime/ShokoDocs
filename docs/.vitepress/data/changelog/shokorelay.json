@@ -2,6 +2,62 @@
   "githubLink": "https://github.com/natyusha/ShokoRelay",
   "releases": [
     {
+      "version": "1.1.0",
+      "versionURL": "110",
+      "date": "December 12th, 2026",
+      "link": "https://github.com/natyusha/ShokoRelay/releases/tag/v1.1.0",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Added Sidecar Watch Mode under Provider Settings > Advanced to detect manually added, edited, or deleted local metadata and apply changes to the VFS."
+        },
+        {
+          "type": "added",
+          "text": "Added a User Mappings interface with per-user inputs and a Detect Plex Users picker for assigning Home, Friend, and Shared accounts, replacing the deprecated Extra Plex Users setting."
+        },
+        {
+          "type": "changed",
+          "text": "Added bidirectional syncing to the Sync Direction toggle and standardized watch-sync direction labels across logs, UI, and docs."
+        },
+        {
+          "type": "added",
+          "text": "Added support for linking multiple Plex accounts and their servers through a Plex Accounts modal."
+        },
+        {
+          "type": "added",
+          "text": "Added detection for customized schedules in Shoko's Scheduled Actions so custom triggers are preserved."
+        },
+        {
+          "type": "changed",
+          "text": "Updated the dashboard to disable and highlight overridden interval fields and show next run times on hover."
+        },
+        {
+          "type": "added",
+          "text": "Added a Discovered libraries dropdown, a direct link to Shoko's Scheduled Actions, and a click-to-copy Plex Webhook URL in the Provider Links modal."
+        },
+        {
+          "type": "removed",
+          "text": "Removed the dashboard VFS panels' Filter by SeriesID inputs in favor of per-series refreshing in the VFS Browser, and removed unused legacy endpoints."
+        },
+        {
+          "type": "changed",
+          "text": "Improved metadata paging, VFS building, and image/watch sync performance through deferred episode slicing, cache warming, single-pass crew extraction, and fewer disk/database lookups."
+        },
+        {
+          "type": "fixed",
+          "text": "Fixed a queued task tracking race condition, path mapping prefix collisions, multi-root movie VFS path resolution, and header icon alignment."
+        },
+        {
+          "type": "changed",
+          "text": "Changed the VFS to prefer dedicated episode links over shared multi-file ranges in MapHelper."
+        },
+        {
+          "type": "changed",
+          "text": "Clarified README setup instructions and completed endpoint documentation in CONTROLLER.md."
+        }
+      ]
+    },
+    {
       "version": "1.0.7",
       "versionURL": "107",
       "date": "December 7th, 2026",
