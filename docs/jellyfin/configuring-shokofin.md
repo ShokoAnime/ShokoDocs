@@ -22,7 +22,6 @@ require re-creating the library. See [Change Impact](#change-impact) before you 
 
 Settings marked <Badge type="danger" text="Advanced" /> are hidden until you enable [Advanced Mode](#advanced-mode).
 Settings marked <Badge type="warning" text="Experimental" /> are still being tested.
-Settings marked <Badge type="tip" text="Next release" /> are not in the current stable release yet.
 
 :::warning Attention Windows Users
 The [Virtual File System (VFS)](/jellyfin/concepts/virtual-file-system) needs permission to create symbolic links. On
@@ -103,7 +102,7 @@ settings below it then apply only to that type. Types without an enabled overrid
 | Setting | Description | Default |
 |---|---|---|
 | Add Prefix to Episodes | Adds `S` and the special's number to the title of specials, e.g. `S1 Recap`. | On |
-| Always Use Episode Title for TMDB Movies <Badge type="danger" text="Advanced" /> <Badge type="tip" text="Next release" /> | For entries linked to a TMDB movie, uses the episode title as the movie title instead of "Series: Episode". You may also need to adjust the title settings for movies. | Off |
+| Always Use Episode Title for TMDB Movies <Badge type="danger" text="Advanced" /> | For entries linked to a TMDB movie, uses the episode title as the movie title instead of "Series: Episode". You may also need to adjust the title settings for movies. | Off |
 | Configure settings for <Badge type="danger" text="Advanced" /> | Which entity type the title settings below apply to: **Global Settings**, or a Box-Set / Collection, Movie / Film, Series / Show, Season or Episode type for each of the three library structures. | Global Settings |
 | Enabled <Badge type="danger" text="Advanced" /> | Turns on the override for the selected entity type. When off, that type follows the global settings. | Off |
 | Remove Duplicate Titles | Removes alternate titles that repeat the main title or each other. | Off |
@@ -181,9 +180,9 @@ This whole section is <Badge type="danger" text="Advanced" />. See
 | Content Rating Sources <Badge type="danger" text="Advanced" /> | Sources for content ratings, in priority order: **TMDB \| Follow country/region set in library** and **AniDB \| Approximate content rating based on tags**. See [Tags, Genres & Content Ratings](/jellyfin/concepts/tags-genres-and-content-ratings). | TMDB, then AniDB |
 | Production Location Sources <Badge type="danger" text="Advanced" /> | Sources for production locations, in priority order: **AniDB**, **TMDB**. | AniDB, then TMDB |
 | Add Third Party IDs | Which provider IDs to add to items for other plugins to use: **AniDB \| Series, Seasons, Episodes, Movies**, **TMDB \| Series, Episodes, Movies**, **TvDB \| Series, Episodes**. | AniDB |
-| Enabled Display Providers for Third Party Links <Badge type="tip" text="Next release" /> | Which providers get external links on item pages: **Shoko**, **AniDB**, **TMDB**, **TvDB**. Shoko links use the [Public Host URL](#connection-settings) when it's set. | All |
-| Add Extra Info to Link Name <Badge type="tip" text="Next release" /> | Adds IDs to link names, e.g. which AniDB episode and anime a link points to. | On |
-| Max Links Per Type to Show <Badge type="tip" text="Next release" /> | Maximum number of links per provider. `0` shows all links. | `0` |
+| Enabled Display Providers for Third Party Links | Which providers get external links on item pages: **Shoko**, **AniDB**, **TMDB**, **TvDB**. Shoko links use the [Public Host URL](#connection-settings) when it's set. | All |
+| Add Extra Info to Link Name | Adds IDs to link names, e.g. which AniDB episode and anime a link points to. | On |
+| Max Links Per Type to Show | Maximum number of links per provider. `0` shows all links. | `0` |
 
 ## Library
 
@@ -210,7 +209,7 @@ these settings require [re-creating the library](/jellyfin/how-to/re-create-a-li
 | Automatically Reconstruct Collections <Badge type="danger" text="Advanced" /> | Rebuilds Shokofin's collections after every library scan. | On |
 | Collections | Which native Jellyfin collections Shokofin creates. **Do not create collections**. **Create collections for movies**: movies from the same Shoko series, or from the same TMDB collection when using the TMDB structure. **Create collections for movies and shows**: one collection per Shoko group, nested like your groups. A collection is only created when it would contain at least two items. Collections you create yourself are never touched. See [Collections, Playlists & Versions](/jellyfin/concepts/collections-playlists-and-versions). | Do not create collections |
 
-### Playlist Settings <Badge type="tip" text="Next release" />
+### Playlist Settings
 
 | Setting | Description | Default |
 |---|---|---|
@@ -272,7 +271,7 @@ The **VFS** tab. These settings only affect libraries using the Virtual File Sys
 | Add Credits as Theme Videos | Adds openings and endings as theme videos, played in the background while you browse. | On |
 | Add Credits as Special Features | Adds openings and endings as special features. | Off |
 | Add Release Group to Path | Adds the release group name to file names in the VFS, or `No Group` when there is none. If the release group changes in Shoko later, the entry is removed and added again. | Off |
-| Use Source File As Version Identifier <Badge type="danger" text="Advanced" /> <Badge type="tip" text="Next release" /> | Shows the real file name instead of the VFS file name when you pick between multiple versions. | Off |
+| Use Source File As Version Identifier <Badge type="danger" text="Advanced" /> | Shows the real file name instead of the VFS file name when you pick between multiple versions. | Off |
 | Add Resolution to Path | Adds the resolution, e.g. `1080p`, to file names in the VFS. If Shoko only reads the media info later, the entry is removed and added again. | Off |
 
 ### Generation Settings
@@ -327,7 +326,7 @@ the plugin. See [per-series settings](/jellyfin/concepts/library-structures-and-
 | Season Merging Behavior <Badge type="danger" text="Advanced" /> | How this series is merged when season merging is enabled: **Do Not Merge This Series With Any Other Series**, **Merge With Sequel (Respects Air Date)**, **Merge With Prequel (Respects Air Date)**, **Merge With Main Story**, and **Merge Other Series Into This Series** or **Merge Into Other Series** for merge groups A to D. Merge groups link series explicitly within the same Shoko group, without needing AniDB relations. See [season merging](/jellyfin/concepts/library-structures-and-seasons#season-merging) and [merge groups](/jellyfin/concepts/library-structures-and-seasons#merge-groups). | None selected (follows global settings) |
 | Episode Conversion Mode | Converts episode types for this series: **No Conversion (Default)**, **Convert Normal Episodes to Specials**, **Convert Specials to Normal Episodes**, **Convert Specials to Extra Featurettes**. See [Episode Types, Specials & Extras](/jellyfin/concepts/episode-types-specials-and-extras). | No Conversion |
 | Order episodes by airdate | Orders episodes by air date instead of episode number. Only applies to the AniDB Anime and Shoko Group structures. | Off |
-| Include in Playlists <Badge type="tip" text="Next release" /> | Marks the series for the playlist **Per-Series Tag Filter**. | Off |
+| Include in Playlists | Marks the series for the playlist **Per-Series Tag Filter**. | Off |
 
 
 ## SignalR

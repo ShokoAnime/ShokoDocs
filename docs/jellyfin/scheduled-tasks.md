@@ -32,7 +32,7 @@ Jellyfin is scanning a library. Tasks marked **Skips itself** simply do nothing 
 | Split Episodes | Advanced mode | None | Skips itself | Splits all merged episode entries back into separate entries. Use it if you turn off **Automatically Merge Multiple Versions**. |
 | Split Movies | Advanced mode | None | Skips itself | The same as **Split Episodes**, for movies. |
 | Reconstruct Collections | Advanced mode | None | No | Rebuilds all collections managed by Shokofin. This already happens after every library scan unless **Automatically Reconstruct Collections** is off. |
-| Reconstruct Playlists <Badge type="tip" text="Next release" /> | Advanced mode | None | No | Rebuilds all playlists managed by Shokofin. This already happens after every library scan unless **Automatically Reconstruct Playlists** is off. |
+| Reconstruct Playlists | Advanced mode | None | No | Rebuilds all playlists managed by Shokofin. This already happens after every library scan unless **Automatically Reconstruct Playlists** is off. |
 
 Besides these tasks, Shokofin also merges multiple versions of items after they're refreshed, and after library scans,
 without you having to run anything.

@@ -37,7 +37,7 @@ If a group looks wrong in the collection, fix the group in Shoko (**Collection**
 run **Reconstruct Collections**.
 :::
 
-## Playlists <Badge type="tip" text="Next release" />
+## Playlists
 
 Playlists turn a Shoko group into one list you can play from start to finish, for example a franchise with TV seasons
 and movies in between. They are set under **Library** → **Playlist Settings**.

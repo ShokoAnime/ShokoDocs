@@ -94,7 +94,7 @@ Shokofin adjusts that pattern in a few cases:
 - Movies in the [TMDB Shows & Movies Structure](/jellyfin/concepts/library-structures-and-seasons#tmdb-shows-movies-structure)
   use the TMDB movie title directly.
 
-**Always Use Episode Title for TMDB Movies** <Badge type="danger" text="Advanced" /> <Badge type="tip" text="Next release" />
+**Always Use Episode Title for TMDB Movies** <Badge type="danger" text="Advanced" />
 changes this for entries whose Shoko episode is linked to a TMDB movie. The episode title is used as-is, without the
 series title in front. That fits anime films that have a real name of their own on TMDB. Configure the title sources so
 the episode title is the one you want; a TMDB source first is usually best.
@@ -256,7 +256,7 @@ plugins, can use them. Shoko's own IDs are always added. Enabled by default: Ani
 | **TMDB** | show ID | — | episode ID | movie ID |
 | **TvDB** | show ID | — | episode ID | — |
 
-### External Links <Badge type="tip" text="Next release" />
+### External Links
 
 Items get links to the matching pages in Shoko, on AniDB, on TMDB and on TvDB in the external links section of the item
 page. People (cast and staff) link to their AniDB creator page. Three settings tune what shows up:
