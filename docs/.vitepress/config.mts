@@ -251,6 +251,7 @@ export default defineConfig({
             text: 'Understanding Shokofin',
             collapsed: true,
             items: [
+              { text: 'Why Shokofin Needs a New Library', link: '/jellyfin/concepts/why-shokofin-needs-a-new-library' },
               { text: 'The Virtual File System', link: '/jellyfin/concepts/virtual-file-system' },
               { text: 'Media Folder Mapping', link: '/jellyfin/concepts/media-folder-mapping' },
               { text: 'Library Structures & Seasons', link: '/jellyfin/concepts/library-structures-and-seasons' },
