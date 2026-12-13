@@ -382,7 +382,7 @@ Every option on the **Series** tab overrides the matching global default for one
 | Season Merging Behavior <Badge type="danger" text="Advanced" /> | How this series merges. See [Merging by hand](#merging-by-hand-per-series). |
 | Episode Conversion Mode | Treat normal episodes as specials, specials as episodes, or specials as extras. See [Episode Types, Specials & Extras](/jellyfin/concepts/episode-types-specials-and-extras). |
 | Order episodes by airdate | Order episodes by air date instead of episode number. See [Episode Types, Specials & Extras](/jellyfin/concepts/episode-types-specials-and-extras). |
-| Include in Playlists <Badge type="tip" text="Next release" /> | Always include this series when playlists are generated. See [Collections, Playlists & Versions](/jellyfin/concepts/collections-playlists-and-versions). |
+| Include in Playlists | Always include this series when playlists are generated. See [Collections, Playlists & Versions](/jellyfin/concepts/collections-playlists-and-versions). |
 
 **Finding a series:** type in **Search**. You can search by title, by AniDB ID prefixed with `a` (for example `a69`), or
 by Shoko series ID prefixed with `s` (for example `s1`), then pick it under **Configure settings for**.

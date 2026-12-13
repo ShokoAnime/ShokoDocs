@@ -72,9 +72,16 @@ Title, description, image, tag and rating settings can be changed at any time; a
 
 ## Creating a Library
 
-Create a new library for your anime rather than enabling Shokofin on an existing one. Go to **Dashboard** →
-**Libraries** and add a new library. The options below matter for Shokofin; anything not mentioned can be set to your
-preference.
+:::danger Create a new library
+Don't enable Shokofin on a library you already have. Shokofin takes the library over, and with the VFS, the default,
+Jellyfin deletes every existing entry and adds the files again as new ones. Trickplay that wasn't saved next to your
+media, media segments, extracted chapters and anything else Jellyfin kept for the old entries are deleted with them,
+and Jellyfin has to extract them again from every file. See
+[Why Shokofin Needs a New Library](/jellyfin/concepts/why-shokofin-needs-a-new-library).
+:::
+
+Go to **Dashboard** → **Libraries** and add a new library. The options below matter for Shokofin; anything not
+mentioned can be set to your preference.
 
 ![Shokofin - Library Dashboard](/images/shokofin/Shokofin-Library-Dashboard.png)
 
@@ -145,7 +152,7 @@ unless **Shoko** is enabled here, and other providers tend to misidentify anime 
 Optional. If you keep Shokofin connected over SignalR, it can refresh entries on demand when Shoko Server updates their
 metadata, which makes periodic refreshes less necessary.
 
-### Similar Item Providers <Badge type="tip" text="Next release" />
+### Similar Item Providers
 
 ![Shokofin - Library Settings - Similar Item Providers](/images/shokofin/Shokofin-Library-Similar-Items.png)
 

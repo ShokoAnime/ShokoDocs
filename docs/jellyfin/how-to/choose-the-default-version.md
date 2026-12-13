@@ -60,7 +60,7 @@ The sort order can only use information Shoko has about each file, so make sure 
 
 5. Click **Save**.
 6. Optional: open the **VFS** tab and enable
-   **Use Source File As Version Identifier** <Badge type="danger" text="Advanced" /> <Badge type="tip" text="Next release" />. The version picker then shows
+   **Use Source File As Version Identifier** <Badge type="danger" text="Advanced" />. The version picker then shows
    the real file names instead of the generated VFS names, which makes the versions easier to tell apart. Only applies
    to libraries using the VFS.
 

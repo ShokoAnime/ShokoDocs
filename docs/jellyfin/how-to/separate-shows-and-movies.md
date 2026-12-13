@@ -30,10 +30,9 @@ folders. You don't need to move any files; Shoko already knows which entries are
 3. Optional: group movies of the same entry into a collection with **Library** → **Collection Settings** →
    **Collections** → **Create collections for movies**. See
    [Collections, Playlists & Versions](/jellyfin/concepts/collections-playlists-and-versions).
-4. Optional <Badge type="danger" text="Advanced" /> <Badge type="tip" text="Next release" />: movies are titled
-   "Series title: Episode title" by default. If most of your movies are linked to TMDB movies and you'd rather use the
-   episode title on its own, enable **Metadata** → **Title Settings** → **Always Use Episode Title for TMDB
-   Movies**.
+4. Optional <Badge type="danger" text="Advanced" />: movies are titled "Series title: Episode title" by default. If
+   most of your movies are linked to TMDB movies and you'd rather use the episode title on its own, enable
+   **Metadata** → **Title Settings** → **Always Use Episode Title for TMDB Movies**.
 
 ## In Jellyfin
 

@@ -22,8 +22,8 @@ and then restores the watch state.
   and episode number, so it survives a re-create as long as those stay the same. Movies only keep it when they have a
   TMDB ID (enable TMDB under **Add Third Party IDs**); otherwise it's tied to the file path. Changing the
   structure, merging or specials placement usually changes those numbers, so don't rely on it.
-- **Automatic watch state migration** <Badge type="tip" text="Next release" />: Shokofin can carry watch state over
-  automatically for some changes inside an existing VFS library, such as a series moving to a different show. That doesn't cover deleting and re-creating a
+- **Automatic watch state migration**: Shokofin can carry watch state over automatically for some changes inside an
+  existing VFS library, such as a series moving to a different show. That doesn't cover deleting and re-creating a
   library, so follow the steps below.
 - **Moving to the VFS on Windows?** Enable Developer Mode and restart Jellyfin first. See
   [storage requirements](/jellyfin/concepts/virtual-file-system#storage-requirements).

@@ -31,6 +31,8 @@ libraries and is the recommended way to use Shokofin.
    the [library structure](/jellyfin/concepts/library-structures-and-seasons) you chose.
 4. **Path swap.** Shokofin removes your real media folders from the Jellyfin library and adds the library's VFS folder
    in their place. This is why the library's folder list in Jellyfin shows a path inside the Jellyfin data directory.
+   In a library that already had entries, Jellyfin deletes them all and adds the files again as new ones, see
+   [Why Shokofin Needs a New Library](/jellyfin/concepts/why-shokofin-needs-a-new-library).
 
 :::warning A new library needs Scan All Libraries
 Shokofin swaps the library's folders for the VFS when a **full** library scan (**Dashboard** → **Libraries** →
@@ -109,7 +111,7 @@ Because Jellyfin identifies items by path, changing either setting, or Shoko lat
 resolution of a file, makes the affected episodes and movies disappear and reappear as new items. Use them only if you
 really need them.
 
-**Use Source File As Version Identifier** <Badge type="danger" text="Advanced" /> <Badge type="tip" text="Next release" />
+**Use Source File As Version Identifier** <Badge type="danger" text="Advanced" />
 doesn't change anything on disk. It makes Jellyfin show the real file name, instead of the VFS file name, as the
 version name when an item has [multiple versions](/jellyfin/concepts/collections-playlists-and-versions).
 
@@ -119,7 +121,7 @@ Shokofin also links files that belong to a video, as long as Jellyfin would reco
 
 - **Subtitles and audio tracks.** The file name must start with the video's file name (without extension) followed by
   Jellyfin's usual separators and flags, for example `Episode 01.mkv` →
-  `Episode 01.en.forced.ass`. <Badge type="tip" text="Next release" /> Matching files in sub-folders of the video's folder are found too; the
+  `Episode 01.en.forced.ass`. Matching files in sub-folders of the video's folder are found too; the
   sub-folder names are added to the linked name so Jellyfin can still read language and flags.
 - **Trickplay images.** If Jellyfin, or another plugin, writes trickplay data or a subtitle into the VFS, Shokofin
   moves it next to your real file and links it back. It survives a library rebuild that way. This only happens when
