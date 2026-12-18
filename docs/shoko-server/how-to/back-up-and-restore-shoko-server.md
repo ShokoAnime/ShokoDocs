@@ -56,6 +56,10 @@ something out to save space:
 With one of these, the database lives on the database server, not in the data folder. Back it up with that server's
 own tools, at the same time as the data folder, and restore both together. The data folder still holds the settings,
 the plugins' databases and, from Shoko Server 6.0, `metadata-registry.json`, which must match the database.
+
+SQLite is the default, so this only applies if you chose MySQL or MariaDB. Shoko Server 6.0 and later needs MariaDB
+10.6 or newer, or MySQL 8.0 or newer, or its migrations fail. If yours is older, back up the database and upgrade the
+database server before you update Shoko.
 :::
 
 ### Which File Is the Database?
