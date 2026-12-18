@@ -70,7 +70,7 @@ A few variables aren't settings. Shoko Server reads them when it starts, and the
 
 | Variable | What it does |
 | --- | --- |
-| `SHOKO_HOME` | Where Shoko Server keeps its data folder. In Docker it's `/home/shoko/.shoko/Shoko.CLI` unless you change it. |
+| `SHOKO_HOME` | Where Shoko Server keeps its data folder. In Docker it's `/home/shoko/.shoko/Shoko.CLI` unless you change it. On Windows, the tray app uses `C:\ProgramData\ShokoServer`; give each Windows account that runs its own Shoko Server a folder of its own, written as a full path such as `C:\Users\<name>\ShokoData`. |
 | `MEDIAINFO_PATH` | The MediaInfo program Shoko runs, when it isn't the `mediainfo` command on the path. |
 
 ## Docker Image Variables

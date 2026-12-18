@@ -244,6 +244,19 @@ run the installer and follow the on-screen instructions.
 
 The installation should only take a few minutes.
 
+:::info One Windows Account per Installation
+Shoko Server keeps its data, such as the database, the settings and the plugins, in `C:\ProgramData\ShokoServer`. On a
+new installation that folder has Windows' default permissions, so only the account that first ran the server can change
+what is in it. Run Shoko Server from the account that installed it.
+
+If a second Windows account starts the server against the same folder, it fails to start with an error such as
+`attempt to write a readonly database`.
+
+To let another account run its own Shoko Server, set `SHOKO_HOME` to a folder that account can write to before it
+starts the server. See
+[Use Environment Variables](/shoko-server/how-to/use-environment-variables#other-server-variables).
+:::
+
 :::warning
 We do not recommend using Docker on Windows with WSL or Hyper-V containers. This setup introduces an unnecessary
 abstraction layer that may cause unforeseen issues. If you choose to proceed, you do so at your own risk, as we
