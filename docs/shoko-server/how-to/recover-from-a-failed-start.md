@@ -97,6 +97,9 @@ That doesn't happen when you've pinned the newest version.
 
 - **"Failed to start. Could not connect to database!"** Make sure the database server (MySQL, MariaDB or SQL Server)
   is running and that Shoko can reach it, then restart.
+- **A migration fails on MySQL or MariaDB.** Shoko Server 6.0 and later needs MariaDB 10.6 or newer, or MySQL 8.0 or
+  newer, because its migrations use `JSON_TABLE`. Upgrade the database server, then restart. Back it up first, as in
+  [Back Up and Restore Shoko Server](/shoko-server/how-to/back-up-and-restore-shoko-server).
 - **"The database version is bigger than the supported version by Shoko Server."** The database was last used by a
   newer version of Shoko. Go back to that version, or restore a backup taken with this one, as in
   [Back Up and Restore Shoko Server](/shoko-server/how-to/back-up-and-restore-shoko-server).
